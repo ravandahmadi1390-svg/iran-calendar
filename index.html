@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>تقویم ایران | ۱۴۰۵</title>
+<style>
+:root{--bg:#0b1220;--panel:#131e30;--panel2:#1a2940;--text:#f4f7fb;--muted:#9aabc2;--red:#ff626d;--green:#42c98a;--line:#263750;--gold:#f2c879}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#1d3553 0,transparent 35%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:22px 16px 40px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:24px;font-weight:800}.brand span{color:var(--gold)}.sub{color:var(--muted);font-size:13px;margin-top:6px}
+.todaybox{background:linear-gradient(135deg,#203b5a,#17283d);border:1px solid #34516e;border-radius:18px;padding:15px 20px;min-width:220px}
+.todaybox small{color:#c1d1e4}.todaybox strong{display:block;font-size:20px;margin-top:5px}
+.controls{display:flex;align-items:center;justify-content:center;gap:12px;margin:24px 0 16px}
+button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;padding:10px 15px;font:inherit;cursor:pointer}
+button:hover{border-color:var(--gold)}.monthtitle{font-size:21px;font-weight:bold;min-width:145px;text-align:center}
+.legend{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:12px 0 20px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:5px;vertical-align:middle}.red{background:var(--red)}.green{background:var(--green)}.white{background:#e8eef6}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.week{color:var(--muted);text-align:center;font-size:12px;padding:8px 0}
+.day{min-height:82px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:9px 7px;text-align:right;position:relative;cursor:pointer;transition:.15s}
+.day:hover{transform:translateY(-2px);border-color:#6885a8}.day .num{font-size:19px;font-weight:bold}.day .greg{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.day.friday,.day.holiday{color:var(--red);background:#351d2b;border-color:#71313f}.day.important{color:var(--green);background:#15352e;border-color:#27634f}
+.day.today{outline:2px solid var(--gold);outline-offset:1px}.day .mark{position:absolute;left:8px;top:8px;font-size:9px}
+.empty{min-height:82px}
+.details{margin-top:20px;background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px}
+.details h3{margin:0 0 10px;font-size:17px}.details p{margin:6px 0;color:#d9e3ef;line-height:1.9}.muted{color:var(--muted)!important}
+.badge{display:inline-block;border-radius:20px;padding:4px 9px;font-size:11px;margin:0 0 8px 5px;background:#24364e;color:#dbe8f6}.badge.redb{background:#542633;color:#ffb6bc}.badge.greenb{background:#174a39;color:#9cf0c7}
+.note{font-size:11px;color:var(--muted);line-height:1.8;margin-top:16px}
+@media(max-width:600px){.wrap{padding:16px 10px}.brand{font-size:20px}.day{min-height:66px;padding:7px 5px;border-radius:9px}.day .num{font-size:16px}.day .greg{font-size:9px}.empty{min-height:66px}.grid{gap:4px}.week{font-size:10px}.monthtitle{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div><div class="brand">تقویم <span>ایران</span></div><div class="sub">شمسی • مناسبت‌ها • تعطیلات رسمی</div></div>
+    <div class="todaybox"><small>امروز به وقت ایران</small><strong id="todayText">در حال بارگذاری…</strong><small id="todayOccasion"></small></div>
+  </header>
+  <div class="controls">
+    <button id="prev" aria-label="ماه قبل">ماه قبل ←</button>
+    <div class="monthtitle" id="monthTitle"></div>
+    <button id="next" aria-label="ماه بعد">→ ماه بعد</button>
+  </div>
+  <div class="legend">
+    <span><i class="dot red"></i>جمعه و تعطیل رسمی</span>
+    <span><i class="dot green"></i>مناسبت مهم، غیرتعطیل</span>
+    <span><i class="dot white"></i>روز عادی</span>
+    <span>✦ امروز</span>
+  </div>
+  <div class="grid" id="calendar"></div>
+  <section class="details" id="details"><h3>جزئیات روز</h3><p class="muted">برای دیدن مناسبت‌ها روی یکی از روزها بزن.</p></section>
+  <p class="note">این نسخه شامل تقویم سال ۱۴۰۵ و مناسبت‌های منتخب است. تاریخ مناسبت‌های قمری ممکن است با اعلام رسمی رؤیت هلال تغییر کند. جمعه‌ها قرمز هستند؛ تعطیلات رسمی نیز قرمز و مناسبت‌های غیرتعطیل سبز نمایش داده می‌شوند.</p>
+</div>
+<script>
+const monthNames=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+const weekNames=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
+const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
+const fmt=new Intl.DateTimeFormat('en-u-ca-persian-nu-latn',{timeZone:'Asia/Tehran',year:'numeric',month:'numeric',day:'numeric'});
+function pparts(date){let o={};for(const x of fmt.formatToParts(date))if(x.type!=='literal')o[x.type]=+x.value;return o}
+function utcDate(y,m,d){return new Date(Date.UTC(y,m-1,d,12))}
+const holidays={
+'1-1':'آغاز نوروز و عید سعید فطر','1-2':'عید نوروز و تعطیل عید فطر','1-3':'عید نوروز','1-4':'عید نوروز',
+'1-12':'روز جمهوری اسلامی ایران','1-13':'روز طبیعت','1-25':'شهادت امام جعفر صادق (ع)',
+'3-6':'عید سعید قربان','3-14':'رحلت امام خمینی (ره) و عید سعید غدیر خم','3-15':'قیام ۱۵ خرداد',
+'4-3':'تاسوعای حسینی','4-4':'عاشورای حسینی','5-13':'اربعین حسینی','5-21':'رحلت پیامبر (ص) و شهادت امام حسن مجتبی (ع)',
+'5-22':'شهادت امام رضا (ع)','5-30':'شهادت امام حسن عسکری (ع)','6-8':'میلاد پیامبر (ص) و امام جعفر صادق (ع)',
+'8-22':'شهادت حضرت فاطمه زهرا (س)','10-2':'ولادت امام علی (ع) و روز پدر','10-16':'مبعث پیامبر اکرم (ص)',
+'11-4':'ولادت حضرت قائم (عج) و نیمه شعبان','11-22':'پیروزی انقلاب اسلامی ایران',
+'12-9':'شهادت امام علی (ع)','12-19':'عید سعید فطر','12-20':'تعطیل به مناسبت عید سعید فطر'
+};
+const important={
+'1-30':'ولادت حضرت معصومه (س) و روز دختر',
+'2-1':'روز بزرگداشت سعدی','2-10':'روز ملی خلیج فارس','2-12':'روز معلم','2-25':'روز پاسداشت زبان فارسی و بزرگداشت فردوسی',
+'2-28':'روز ازدواج','3-1':'روز بهره‌وری و بزرگداشت ملاصدرا','3-3':'روز مقاومت، ایثار و پیروزی؛ سالروز آزادسازی خرمشهر',
+'4-1':'روز اصناف','4-7':'روز قلم','4-14':'روز قلم (در برخی تقویم‌ها)',
+'5-1':'روز بزرگداشت ابوعلی سینا و روز پزشک','6-1':'روز شعر و ادب فارسی','6-27':'روز جهانی گردشگری',
+'7-13':'روز نیروی انتظامی','7-20':'روز بزرگداشت حافظ','8-13':'روز دانش‌آموز','9-16':'روز دانشجو',
+'9-30':'شب یلدا','10-1':'روز میلاد خورشید و جشن خرم‌روز','10-5':'روز ایمنی در برابر زلزله',
+'11-15':'جشن سپندارمذگان','12-5':'روز بزرگداشت خواجه نصیرالدین طوسی و روز مهندس','12-29':'روز ملی شدن صنعت نفت ایران'
+};
+let allDays=[],todayParts,viewMonth=0;
+function buildYear(){
+ const start=Date.UTC(2026,2,20,12), end=Date.UTC(2027,2,22,12);
+ for(let t=start;t<end;t+=86400000){const dt=new Date(t),p=pparts(dt);if(p.year===1405)allDays.push({date:dt,m:p.month-1,d:p.day,weekday:(dt.getUTCDay()+1)%7})}
+}
+function key(x){return (x.m+1)+'-'+x.d}
+function eventText(x){return holidays[key(x)]||important[key(x)]||''}
+function shortLabel(text){
+ if(text.includes('روز دختر')) return 'دختر';
+ if(text.includes('شب یلدا')) return 'یلدا';
+ if(text.includes('روز پدر')) return 'پدر';
+ if(text.includes('روز مادر')) return 'مادر';
+ if(text.includes('روز معلم')) return 'معلم';
+ if(text.includes('روز دانش‌آموز')) return 'دانش‌آموز';
+ if(text.includes('روز دانشجو')) return 'دانشجو';
+ if(text.includes('روز پزشک')) return 'پزشک';
+ if(text.includes('روز مهندس')) return 'مهندس';
+ return text.replace(/^روز\\s*/, '').split(' و ')[0].slice(0,12);
+}
+function render(){
+ const monthDays=allDays.filter(x=>x.m===viewMonth);
+ document.getElementById('monthTitle').textContent=monthNames[viewMonth]+' ۱۴۰۵';
+ const cal=document.getElementById('calendar');cal.innerHTML='';
+ weekNames.forEach(w=>{let e=document.createElement('div');e.className='week';e.textContent=w;cal.appendChild(e)});
+ const offset=monthDays[0].weekday;
+ for(let i=0;i<offset;i++){let e=document.createElement('div');e.className='empty';cal.appendChild(e)}
+ monthDays.forEach(x=>{
+  const k=key(x),holiday=holidays[k],importantDay=important[k];
+  const pToday=todayParts&&todayParts.year===1405&&todayParts.month===x.m+1&&todayParts.day===x.d;
+  const e=document.createElement('button');e.className='day'+(x.weekday===6?' friday':'')+(holiday?' holiday':'')+(!holiday&&importantDay?' important':'')+(pToday?' today':'');
+  const g=x.date.toLocaleDateString('fa-IR',{day:'numeric',month:'numeric',timeZone:'Asia/Tehran'});
+  e.innerHTML='<span class="num">'+fa(x.d)+'</span><span class="greg">'+g+'</span>'+(holiday?'<span class="mark">تعطیل</span>':importantDay?'<span class="mark">'+shortLabel(importantDay)+'</span>':'');
+  e.onclick=()=>showDetails(x);cal.appendChild(e);
+ });
+}
+function showDetails(x){
+ const holiday=holidays[key(x)],imp=important[key(x)];
+ const dt=x.date.toLocaleDateString('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric',timeZone:'Asia/Tehran'});
+ document.getElementById('details').innerHTML='<h3>'+dt+'</h3>'+
+ (holiday?'<span class="badge redb">تعطیل رسمی</span>':x.weekday===6?'<span class="badge redb">جمعه</span>':'')+
+ (imp?'<span class="badge greenb">مناسبت مهم</span>':'')+
+ (holiday?'<p>'+holiday+'</p>':'')+(imp?'<p>'+imp+'</p>':'')+
+ (!holiday&&!imp&&x.weekday!==6?'<p class="muted">برای این روز مناسبتی در فهرست منتخب ثبت نشده است.</p>':'');
+}
+function updateToday(){
+ const now=new Date(),tehran=new Date(now.toLocaleString('en-US',{timeZone:'Asia/Tehran'}));todayParts=pparts(now);
+ document.getElementById('todayText').textContent=now.toLocaleDateString('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric',timeZone:'Asia/Tehran'});
+ if(todayParts.year===1405){let obj={m:todayParts.month-1,d:todayParts.day};document.getElementById('todayOccasion').textContent=eventText(obj)||' ';viewMonth=todayParts.month-1}
+ else{document.getElementById('todayOccasion').textContent='سال جاری خارج از نسخه ۱۴۰۵ است'}
+}
+document.getElementById('prev').onclick=()=>{viewMonth=(viewMonth+11)%12;render()};
+document.getElementById('next').onclick=()=>{viewMonth=(viewMonth+1)%12;render()};
+buildYear();updateToday();render();
+if(todayParts.year===1405){const x=allDays.find(x=>x.m===todayParts.month-1&&x.d===todayParts.day);if(x)showDetails(x)}
+</script>
+</body></html>
