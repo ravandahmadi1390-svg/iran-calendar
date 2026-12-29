@@ -46,7 +46,7 @@ button:hover{border-color:var(--gold)}.monthtitle{font-size:21px;font-weight:bol
 .vip-panel input,.vip-panel select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);font:inherit}
 .vip-panel .formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .vip-panel .countdown{padding:12px;margin-top:12px;border-radius:12px;background:var(--panel2);line-height:1.9}
-.vip-small{font-size:11px;color:var(--muted);line-height:1.8}.ad-slot{margin:18px 0;padding:16px;border:1px dashed #b18a4d;border-radius:15px;background:linear-gradient(110deg,#282319,#17283b)}.ad-slot strong{color:var(--gold)}.ad-slot p{font-size:13px;color:var(--muted);margin:7px 0 12px}.ad-slot button{background:linear-gradient(120deg,#80602c,#4e3b24);border-color:#b18a4d}
+.vip-small{font-size:11px;color:var(--muted);line-height:1.8}.ad-slot strong{color:var(--gold)}.ad-slot p{font-size:13px;color:var(--muted);margin:7px 0 12px}.ad-slot button{background:linear-gradient(120deg,#80602c,#4e3b24);border-color:#b18a4d}
 @media(max-width:600px){.vip-panel .formrow{grid-template-columns:1fr}}
 </style>
 </head>
@@ -89,7 +89,6 @@ button:hover{border-color:var(--gold)}.monthtitle{font-size:21px;font-weight:bol
     <button id="addEvent" type="button" style="margin-top:10px">افزودن شمارش معکوس</button>
     <div id="eventCountdowns"></div>
   </section>
-  <section class="ad-slot"><strong>📣 جایگاه تبلیغاتی</strong><p>برای ثبت درخواست اجاره این جایگاه اقدام کن.</p><button class="adRequest" type="button">اجاره تبلیغ</button></section>
   <div class="controls">
     <button id="prev" aria-label="ماه قبل">ماه قبل ←</button>
     <div class="monthtitle" id="monthTitle"></div>
@@ -102,7 +101,6 @@ button:hover{border-color:var(--gold)}.monthtitle{font-size:21px;font-weight:bol
     <span>✦ امروز</span>
   </div>
   <div class="grid" id="calendar"></div>
-  <section class="ad-slot"><strong>📣 جایگاه تبلیغاتی</strong><p>اولین درخواست تبلیغ پس از بررسی، مشمول یک ماه نمایش رایگان خواهد بود.</p><button class="adRequest" type="button">اجاره تبلیغ</button></section>
   <section class="details" id="details"><h3>جزئیات روز</h3><p class="muted">برای دیدن مناسبت‌ها روی یکی از روزها بزن.</p></section>
   <p class="note">این نسخه شامل تقویم سال ۱۴۰۵ و مناسبت‌های منتخب است. تاریخ مناسبت‌های قمری ممکن است با اعلام رسمی رؤیت هلال تغییر کند. جمعه‌ها قرمز هستند؛ تعطیلات رسمی نیز قرمز و مناسبت‌های غیرتعطیل سبز نمایش داده می‌شوند.</p>
 </div>
@@ -282,7 +280,7 @@ document.getElementById('addEvent').onclick=()=>{
  const list=JSON.parse(localStorage.getItem('iranCalendarEvents')||'[]');list.push({name,date});
  localStorage.setItem('iranCalendarEvents',JSON.stringify(list));document.getElementById('eventName').value='';document.getElementById('eventDate').value='';renderEvents();
 };
-if(isVip())showVip();\ndocument.querySelectorAll('.adRequest').forEach(btn=>btn.onclick=()=>{const name=prompt('نام یا عنوان تبلیغ را وارد کن:');if(!name||!name.trim())return;const contact=prompt('راه ارتباطی برای پیگیری درخواست را وارد کن:');if(!contact||!contact.trim())return;const req={title:name.trim(),contact:contact.trim(),createdAt:new Date().toISOString(),status:'در انتظار بررسی'};const requests=JSON.parse(localStorage.getItem('iranCalendarAdRequests')||'[]');requests.push(req);localStorage.setItem('iranCalendarAdRequests',JSON.stringify(requests));alert('درخواست فقط روی همین دستگاه ذخیره شد و هنوز برای مدیر ارسال نشده است. برای ثبت عمومی و تعیین نفر اول، اتصال پایگاه داده لازم است.');});
+if(isVip())showVip();\n
 document.getElementById('editAnnouncement').onclick=()=>{
  const current=document.getElementById('announcementText').textContent;
  const next=prompt('پیام جدید بالای تقویم را وارد کنید:',current);
