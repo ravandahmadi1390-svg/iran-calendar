@@ -251,8 +251,15 @@ function updateBirthdayCountdown(dateText,name){
  document.getElementById('birthdayCountdown').textContent=(name?name+'، ':'')+(days===0?'تولدت مبارک! 🎂':'تا تولدت '+fa(days)+' روز مانده 🎂');
 }
 document.getElementById('saveBirthday').onclick=()=>{
- const date=document.getElementById('birthdayInput').value,name=document.getElementById('birthdayName').value.trim();
- if(!parsePersianDate(date)){alert('تاریخ شمسی را به شکل ۱۳۸۹/۰۵/۲۰ وارد کن.');return}
+ const year=Number(document.getElementById('birthdayYear').value);
+ const month=Number(document.getElementById('birthdayMonth').value);
+ const day=Number(document.getElementById('birthdayDay').value);
+ const name=document.getElementById('birthdayName').value.trim();
+ if(!Number.isInteger(year)||!Number.isInteger(month)||!Number.isInteger(day)||year<1200||year>1600||month<1||month>12||day<1||day>(month<=6?31:month<=11?30:30)){
+  alert('سال، ماه و روز تولد را درست وارد کن.');return;
+ }
+ const date=year+'/'+String(month).padStart(2,'0')+'/'+String(day).padStart(2,'0');
+ if(!parsePersianDate(date)){alert('تاریخ شمسی معتبر نیست.');return}
  localStorage.setItem('iranCalendarBirthday',JSON.stringify({date,name}));
  updateBirthdayCountdown(date,name);
  alert('تاریخ تولد ذخیره شد.');
