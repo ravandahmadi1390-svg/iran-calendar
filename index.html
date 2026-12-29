@@ -21,7 +21,7 @@ button:hover{border-color:var(--gold)}.monthtitle{font-size:21px;font-weight:bol
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
 .week{color:var(--muted);text-align:center;font-size:12px;padding:8px 0}
 .day{min-height:82px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:9px 7px;text-align:right;position:relative;cursor:pointer;transition:.15s}
-.day:hover{transform:translateY(-2px);border-color:#6885a8}.day .num{font-size:19px;font-weight:bold}.day .greg{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.day:hover{transform:translateY(-2px);border-color:#6885a8}.day{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}.day .num{font-size:19px;font-weight:bold;line-height:1.2}.day .greg{display:block;color:var(--muted);font-size:10px;margin:0;line-height:1.3}.day .mark{position:static;display:block;max-width:100%;font-size:9px;line-height:1.4;white-space:normal;overflow-wrap:anywhere;color:inherit;opacity:.9}.day.birthday{background:linear-gradient(145deg,#59451b,#302716);border:2px solid #f4d36e;color:#ffe69a;box-shadow:0 0 14px #d5a83b55}.day.birthday .greg{color:#f4dca3}.day.birthday .mark{font-weight:bold;color:#ffe69a}
 .day.friday,.day.holiday{color:var(--red);background:#351d2b;border-color:#71313f}.day.important{color:var(--green);background:#15352e;border-color:#27634f}
 .day.today{outline:2px solid var(--gold);outline-offset:1px}.day .mark{position:absolute;left:8px;top:8px;font-size:9px}
 .empty{min-height:82px}
@@ -29,24 +29,24 @@ button:hover{border-color:var(--gold)}.monthtitle{font-size:21px;font-weight:bol
 .details h3{margin:0 0 10px;font-size:17px}.details p{margin:6px 0;color:#d9e3ef;line-height:1.9}.muted{color:var(--muted)!important}
 .badge{display:inline-block;border-radius:20px;padding:4px 9px;font-size:11px;margin:0 0 8px 5px;background:#24364e;color:#dbe8f6}.badge.redb{background:#542633;color:#ffb6bc}.badge.greenb{background:#174a39;color:#9cf0c7}
 .note{font-size:11px;color:var(--muted);line-height:1.8;margin-top:16px}
-@media(max-width:600px){.wrap{padding:16px 10px}.brand{font-size:20px}.day{min-height:66px;padding:7px 5px;border-radius:9px}.day .num{font-size:16px}.day .greg{font-size:9px}.empty{min-height:66px}.grid{gap:4px}.week{font-size:10px}.monthtitle{font-size:18px}}
+@media(max-width:600px){.wrap{padding:16px 10px}.brand{font-size:20px}.day{min-height:66px;padding:7px 5px;border-radius:9px}.day .num{font-size:16px}.day .greg{font-size:9px}.day .mark{font-size:8px}.empty{min-height:66px}.grid{gap:4px}.week{font-size:10px}.monthtitle{font-size:18px}}
 .welcome-screen{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#294b70,#0b1220 68%);transition:opacity .45s,visibility .45s}
 .welcome-screen.hide{opacity:0;visibility:hidden}.welcome-card{text-align:center;padding:32px 24px;border:1px solid #45617e;background:#14243a;border-radius:24px;box-shadow:0 20px 70px #0008;max-width:90%;width:420px}
 .welcome-card .spark{font-size:38px}.welcome-card h1{margin:12px 0;color:var(--gold)}.welcome-card p{color:#c3d1e2;margin:0}
 .announcement{margin:20px 0 16px;padding:17px 18px;border:1px solid #49617e;border-radius:16px;background:linear-gradient(110deg,#1b3551,#18283d);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .announcement strong{color:var(--gold);display:block;margin-bottom:5px}.announcement p{margin:0;color:#e3edf8;line-height:1.8}.announcement button{font-size:12px;padding:7px 10px}
 .vip-card{margin:16px 0 22px;padding:18px;border:1px solid #80683d;border-radius:17px;background:linear-gradient(120deg,#302b24,#1b2635)}
-.vip-card h2{margin:0 0 8px;color:var(--gold);font-size:19px}.vip-card p{margin:5px 0;color:#e6dfd1;line-height:1.8}.vip-tag{display:inline-block;background:#5b4828;color:#ffe1a0;border-radius:20px;padding:4px 10px;font-size:11px;margin-bottom:8px}
+.vip-card{background:linear-gradient(125deg,#4a3615,#252039 58%,#152b40);border:1px solid #d5ad58;box-shadow:0 10px 28px #0003}.vip-card h2{margin:0 0 8px;color:#ffe09a;font-size:19px}.vip-card p{margin:5px 0;color:#e6dfd1;line-height:1.8}.vip-tag{display:inline-block;background:#5b4828;color:#ffe1a0;border-radius:20px;padding:4px 10px;font-size:11px;margin-bottom:8px}
 @media(max-width:600px){.announcement{padding:14px}.vip-card{padding:15px}}
 .vip-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
 .vip-actions button{background:linear-gradient(120deg,#80602c,#4e3b24);border-color:#b18a4d;color:#fff4d8}
 .vip-panel{display:none;margin:14px 0 22px;padding:17px;border:1px solid #80683d;border-radius:17px;background:var(--panel)}
-.vip-panel.show{display:block}.vip-panel h3{margin:0 0 12px;color:var(--gold)}
+.vip-panel.show{display:block}.vip-panel{background:linear-gradient(145deg,#191f32,#282039);border-color:#b38b4c;box-shadow:0 12px 30px #0003}.vip-panel h3{margin:0 0 12px;color:var(--gold)}
 .vip-panel label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}
 .vip-panel input,.vip-panel select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);font:inherit}
 .vip-panel .formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .vip-panel .countdown{padding:12px;margin-top:12px;border-radius:12px;background:var(--panel2);line-height:1.9}
-.vip-small{font-size:11px;color:var(--muted);line-height:1.8}
+.vip-small{font-size:11px;color:var(--muted);line-height:1.8}.ad-slot{margin:18px 0;padding:16px;border:1px dashed #b18a4d;border-radius:15px;background:linear-gradient(110deg,#282319,#17283b)}.ad-slot strong{color:var(--gold)}.ad-slot p{font-size:13px;color:var(--muted);margin:7px 0 12px}.ad-slot button{background:linear-gradient(120deg,#80602c,#4e3b24);border-color:#b18a4d}
 @media(max-width:600px){.vip-panel .formrow{grid-template-columns:1fr}}
 </style>
 </head>
@@ -66,7 +66,7 @@ button:hover{border-color:var(--gold)}.monthtitle{font-size:21px;font-weight:bol
     <p>۱۰۰ عضو اول رایگان خواهند بود.</p>
     <p>با VIP می‌توانی رنگ تقویم را عوض کنی، تولد ثبت کنی و شمارش معکوس جشن‌ها را ببینی.</p>
     <p class="vip-small">فعلاً پرداخت فعال نیست؛ این دکمه نسخه آزمایشی VIP را روی همین دستگاه فعال می‌کند.</p>
-    <div class="vip-actions"><button id="activateVip" type="button">فعال‌سازی VIP آزمایشی</button></div>
+    <div class="vip-actions"><button id="activateVip" type="button">فعال‌سازی VIP آزمایشی</button><button id="toggleVip" type="button" aria-expanded="false">نمایش امکانات VIP</button></div>
   </section>
   <section class="vip-panel" id="vipPanel">
     <h3>✨ امکانات VIP</h3>
@@ -89,6 +89,7 @@ button:hover{border-color:var(--gold)}.monthtitle{font-size:21px;font-weight:bol
     <button id="addEvent" type="button" style="margin-top:10px">افزودن شمارش معکوس</button>
     <div id="eventCountdowns"></div>
   </section>
+  <section class="ad-slot"><strong>📣 جایگاه تبلیغاتی</strong><p>برای ثبت درخواست اجاره این جایگاه اقدام کن.</p><button class="adRequest" type="button">اجاره تبلیغ</button></section>
   <div class="controls">
     <button id="prev" aria-label="ماه قبل">ماه قبل ←</button>
     <div class="monthtitle" id="monthTitle"></div>
@@ -101,6 +102,7 @@ button:hover{border-color:var(--gold)}.monthtitle{font-size:21px;font-weight:bol
     <span>✦ امروز</span>
   </div>
   <div class="grid" id="calendar"></div>
+  <section class="ad-slot"><strong>📣 جایگاه تبلیغاتی</strong><p>اولین درخواست تبلیغ پس از بررسی، مشمول یک ماه نمایش رایگان خواهد بود.</p><button class="adRequest" type="button">اجاره تبلیغ</button></section>
   <section class="details" id="details"><h3>جزئیات روز</h3><p class="muted">برای دیدن مناسبت‌ها روی یکی از روزها بزن.</p></section>
   <p class="note">این نسخه شامل تقویم سال ۱۴۰۵ و مناسبت‌های منتخب است. تاریخ مناسبت‌های قمری ممکن است با اعلام رسمی رؤیت هلال تغییر کند. جمعه‌ها قرمز هستند؛ تعطیلات رسمی نیز قرمز و مناسبت‌های غیرتعطیل سبز نمایش داده می‌شوند.</p>
 </div>
@@ -162,7 +164,7 @@ function render(){
   const pToday=todayParts&&todayParts.year===1405&&todayParts.month===x.m+1&&todayParts.day===x.d;
   const e=document.createElement('button');e.className='day'+(x.weekday===6?' friday':'')+(holiday?' holiday':'')+(!holiday&&importantDay?' important':'')+(pToday?' today':'');
   const g=x.date.toLocaleDateString('fa-IR',{day:'numeric',month:'numeric',timeZone:'Asia/Tehran'});
-  e.innerHTML='<span class="num">'+fa(x.d)+'</span><span class="greg">'+g+'</span>'+(holiday?'<span class="mark">تعطیل</span>':importantDay?'<span class="mark">'+shortLabel(importantDay)+'</span>':'');
+  e.innerHTML='<span class="num">'+fa(x.d)+'</span><span class="greg">'+g+'</span>'+(birthday?'<span class="mark">🎂 تولد</span>':holiday?'<span class="mark">تعطیل</span>':importantDay?'<span class="mark">'+shortLabel(importantDay)+'</span>':'');
   e.onclick=()=>showDetails(x);cal.appendChild(e);
  });
 }
@@ -210,7 +212,7 @@ function showVip(){
  if(saved){const p=saved.date.split('/');document.getElementById('birthdayYear').value=p[0];document.getElementById('birthdayMonth').value=p[1];document.getElementById('birthdayDay').value=p[2];document.getElementById('birthdayName').value=saved.name||'';updateBirthdayCountdown(saved.date,saved.name)}
  renderEvents();
 }
-document.getElementById('activateVip').onclick=()=>{
+document.getElementById('toggleVip').onclick=()=>{const open=vipPanel.classList.toggle('show');document.getElementById('toggleVip').textContent=open?'مخفی کردن امکانات VIP':'نمایش امکانات VIP';document.getElementById('toggleVip').setAttribute('aria-expanded',String(open));if(open&&isVip())showVip()};\ndocument.getElementById('activateVip').onclick=()=>{
  localStorage.setItem('iranCalendarVipDemo','yes');showVip();
  alert('VIP آزمایشی فعال شد! امکانات روی همین دستگاه در دسترس است.');
 };
@@ -280,7 +282,7 @@ document.getElementById('addEvent').onclick=()=>{
  const list=JSON.parse(localStorage.getItem('iranCalendarEvents')||'[]');list.push({name,date});
  localStorage.setItem('iranCalendarEvents',JSON.stringify(list));document.getElementById('eventName').value='';document.getElementById('eventDate').value='';renderEvents();
 };
-if(isVip())showVip();
+if(isVip())showVip();\ndocument.querySelectorAll('.adRequest').forEach(btn=>btn.onclick=()=>{const name=prompt('نام یا عنوان تبلیغ را وارد کن:');if(!name||!name.trim())return;const contact=prompt('راه ارتباطی برای پیگیری درخواست را وارد کن:');if(!contact||!contact.trim())return;const req={title:name.trim(),contact:contact.trim(),createdAt:new Date().toISOString(),status:'در انتظار بررسی'};const requests=JSON.parse(localStorage.getItem('iranCalendarAdRequests')||'[]');requests.push(req);localStorage.setItem('iranCalendarAdRequests',JSON.stringify(requests));alert('درخواست فقط روی همین دستگاه ذخیره شد و هنوز برای مدیر ارسال نشده است. برای ثبت عمومی و تعیین نفر اول، اتصال پایگاه داده لازم است.');});
 document.getElementById('editAnnouncement').onclick=()=>{
  const current=document.getElementById('announcementText').textContent;
  const next=prompt('پیام جدید بالای تقویم را وارد کنید:',current);
