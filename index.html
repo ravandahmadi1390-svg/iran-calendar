@@ -73,7 +73,7 @@ button:hover{border-color:var(--gold)}.monthtitle{font-size:21px;font-weight:bol
     <label for="themeSelect">رنگ‌بندی تقویم</label>
     <select id="themeSelect"><option value="blue">آبی شبانه</option><option value="purple">بنفش</option><option value="green">سبز زمردی</option><option value="rose">صورتی</option><option value="gold">طلایی</option></select>
     <div class="formrow">
-      <div><label for="birthdayInput">تاریخ تولدت</label><input id="birthdayInput" type="date"></div>
+      <div><label for="birthdayInput">تاریخ تولدت</label><input id="birthdayInput" type="text" inputmode="numeric" placeholder="مثلاً ۱۳۸۹/۰۵/۲۰"></div>
       <div><label for="birthdayName">نام (اختیاری)</label><input id="birthdayName" type="text" maxlength="30" placeholder="مثلاً روند"></div>
     </div>
     <button id="saveBirthday" type="button" style="margin-top:10px">ذخیره تولد</button>
@@ -81,7 +81,7 @@ button:hover{border-color:var(--gold)}.monthtitle{font-size:21px;font-weight:bol
     <h3 style="margin-top:20px">🎉 شمارش معکوس جشن‌ها</h3>
     <p class="vip-small">می‌توانی نوروز یا هر جشن دلخواهی را اضافه کنی. اطلاعات فعلاً فقط روی همین دستگاه ذخیره می‌شود.</p>
     <label for="eventName">نام جشن</label><input id="eventName" type="text" maxlength="40" placeholder="مثلاً نوروز">
-    <label for="eventDate">تاریخ جشن</label><input id="eventDate" type="date">
+    <label for="eventDate">تاریخ جشن</label><input id="eventDate" type="text" inputmode="numeric" placeholder="مثلاً ۱۴۰۶/۰۱/۰۱">
     <button id="addEvent" type="button" style="margin-top:10px">افزودن شمارش معکوس</button>
     <div id="eventCountdowns"></div>
   </section>
@@ -213,14 +213,34 @@ document.getElementById('activateVip').onclick=()=>{
 document.getElementById('themeSelect').onchange=e=>{
  localStorage.setItem('iranCalendarTheme',e.target.value);applyTheme(e.target.value);
 };
+function jalaliToGregorian(jy,jm,jd){
+ jy-=979;let jdn=365*jy+Math.floor(jy/33)*8+Math.floor((jy%33+3)/4);
+ for(let i=1;i<jm;i++)jdn+=(i<=6?31:30);
+ jdn+=jd-1+79;
+ let gy=1600+400*Math.floor(jdn/146097);jdn%=146097;
+ let leap=true;
+ if(jdn>=36525){jdn--;gy+=100*Math.floor(jdn/36524);jdn%=36524;if(jdn>=365)jdn++;else leap=false}
+ gy+=4*Math.floor(jdn/1461);jdn%=1461;
+ if(jdn>=366){leap=false;jdn--;gy+=Math.floor(jdn/365)}
+ const sal=[31,leap?29:28,31,30,31,30,31,31,30,31,30,31];let gm=0;
+ while(gm<11&&jdn>=sal[gm])jdn-=sal[gm++];
+ return new Date(gy,gm,jdn+1);
+}
+function parsePersianDate(value){
+ const normalized=value.trim().replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+ const parts=normalized.split(/[\/.-]/).map(Number);
+ if(parts.length!==3||parts.some(n=>!Number.isFinite(n)))return null;
+ const [y,m,d]=parts;if(y<1200||y>1600||m<1||m>12||d<1||d>(m<=6?31:m<=11?30:30))return null;
+ return jalaliToGregorian(y,m,d);
+}
 function daysUntil(dateText){
- const now=new Date(),target=new Date(dateText+'T00:00:00');
- const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ const target=parsePersianDate(dateText);if(!target)return null;
+ const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
  return Math.ceil((target-today)/86400000);
 }
 function updateBirthdayCountdown(dateText,name){
  if(!dateText)return;
- const b=new Date(dateText+'T00:00:00'),now=new Date();
+ const b=parsePersianDate(dateText);if(!b){document.getElementById('birthdayCountdown').textContent='تاریخ را به شکل سال/ماه/روز شمسی وارد کن.';return}const now=new Date();
  let next=new Date(now.getFullYear(),b.getMonth(),b.getDate());
  if(next<new Date(now.getFullYear(),now.getMonth(),now.getDate()))next.setFullYear(next.getFullYear()+1);
  const days=Math.ceil((next-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);
@@ -228,7 +248,7 @@ function updateBirthdayCountdown(dateText,name){
 }
 document.getElementById('saveBirthday').onclick=()=>{
  const date=document.getElementById('birthdayInput').value,name=document.getElementById('birthdayName').value.trim();
- if(!date){alert('اول تاریخ تولد را انتخاب کن.');return}
+ if(!parsePersianDate(date)){alert('تاریخ شمسی را به شکل ۱۳۸۹/۰۵/۲۰ وارد کن.');return}
  localStorage.setItem('iranCalendarBirthday',JSON.stringify({date,name}));
  updateBirthdayCountdown(date,name);
  alert('تاریخ تولد ذخیره شد.');
@@ -245,7 +265,7 @@ function renderEvents(){
 }
 document.getElementById('addEvent').onclick=()=>{
  const name=document.getElementById('eventName').value.trim(),date=document.getElementById('eventDate').value;
- if(!name||!date){alert('نام جشن و تاریخ آن را وارد کن.');return}
+ if(!name||!parsePersianDate(date)){alert('نام جشن و تاریخ شمسی مثل ۱۴۰۶/۰۱/۰۱ را وارد کن.');return}
  const list=JSON.parse(localStorage.getItem('iranCalendarEvents')||'[]');list.push({name,date});
  localStorage.setItem('iranCalendarEvents',JSON.stringify(list));document.getElementById('eventName').value='';document.getElementById('eventDate').value='';renderEvents();
 };
