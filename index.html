@@ -210,7 +210,8 @@ function showVip(){
  if(saved){const p=saved.date.split('/');document.getElementById('birthdayYear').value=p[0];document.getElementById('birthdayMonth').value=p[1];document.getElementById('birthdayDay').value=p[2];document.getElementById('birthdayName').value=saved.name||'';updateBirthdayCountdown(saved.date,saved.name)}
  renderEvents();
 }
-document.getElementById('toggleVip').onclick=()=>{const open=vipPanel.classList.toggle('show');document.getElementById('toggleVip').textContent=open?'مخفی کردن امکانات VIP':'نمایش امکانات VIP';document.getElementById('toggleVip').setAttribute('aria-expanded',String(open));if(open&&isVip())showVip()};\ndocument.getElementById('activateVip').onclick=()=>{
+document.getElementById('toggleVip').onclick=()=>{const open=vipPanel.classList.toggle('show');document.getElementById('toggleVip').textContent=open?'مخفی کردن امکانات VIP':'نمایش امکانات VIP';document.getElementById('toggleVip').setAttribute('aria-expanded',String(open));if(open&&isVip())showVip()};
+document.getElementById('activateVip').onclick=()=>{
  localStorage.setItem('iranCalendarVipDemo','yes');showVip();
  alert('VIP آزمایشی فعال شد! امکانات روی همین دستگاه در دسترس است.');
 };
@@ -280,7 +281,8 @@ document.getElementById('addEvent').onclick=()=>{
  const list=JSON.parse(localStorage.getItem('iranCalendarEvents')||'[]');list.push({name,date});
  localStorage.setItem('iranCalendarEvents',JSON.stringify(list));document.getElementById('eventName').value='';document.getElementById('eventDate').value='';renderEvents();
 };
-if(isVip())showVip();\n
+if(isVip())showVip();
+
 document.getElementById('editAnnouncement').onclick=()=>{
  const current=document.getElementById('announcementText').textContent;
  const next=prompt('پیام جدید بالای تقویم را وارد کنید:',current);
