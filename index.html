@@ -30,6 +30,14 @@ button:hover{border-color:var(--gold)}.monthtitle{font-size:21px;font-weight:bol
 .badge{display:inline-block;border-radius:20px;padding:4px 9px;font-size:11px;margin:0 0 8px 5px;background:#24364e;color:#dbe8f6}.badge.redb{background:#542633;color:#ffb6bc}.badge.greenb{background:#174a39;color:#9cf0c7}
 .note{font-size:11px;color:var(--muted);line-height:1.8;margin-top:16px}
 @media(max-width:600px){.wrap{padding:16px 10px}.brand{font-size:20px}.day{min-height:66px;padding:7px 5px;border-radius:9px}.day .num{font-size:16px}.day .greg{font-size:9px}.empty{min-height:66px}.grid{gap:4px}.week{font-size:10px}.monthtitle{font-size:18px}}
+.welcome-screen{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#294b70,#0b1220 68%);transition:opacity .45s,visibility .45s}
+.welcome-screen.hide{opacity:0;visibility:hidden}.welcome-card{text-align:center;padding:32px 24px;border:1px solid #45617e;background:#14243a;border-radius:24px;box-shadow:0 20px 70px #0008;max-width:90%;width:420px}
+.welcome-card .spark{font-size:38px}.welcome-card h1{margin:12px 0;color:var(--gold)}.welcome-card p{color:#c3d1e2;margin:0}
+.announcement{margin:20px 0 16px;padding:17px 18px;border:1px solid #49617e;border-radius:16px;background:linear-gradient(110deg,#1b3551,#18283d);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.announcement strong{color:var(--gold);display:block;margin-bottom:5px}.announcement p{margin:0;color:#e3edf8;line-height:1.8}.announcement button{font-size:12px;padding:7px 10px}
+.vip-card{margin:16px 0 22px;padding:18px;border:1px solid #80683d;border-radius:17px;background:linear-gradient(120deg,#302b24,#1b2635)}
+.vip-card h2{margin:0 0 8px;color:var(--gold);font-size:19px}.vip-card p{margin:5px 0;color:#e6dfd1;line-height:1.8}.vip-tag{display:inline-block;background:#5b4828;color:#ffe1a0;border-radius:20px;padding:4px 10px;font-size:11px;margin-bottom:8px}
+@media(max-width:600px){.announcement{padding:14px}.vip-card{padding:15px}}
 </style>
 </head>
 <body>
@@ -38,6 +46,15 @@ button:hover{border-color:var(--gold)}.monthtitle{font-size:21px;font-weight:bol
     <div><div class="brand">تقویم <span>ایران</span></div><div class="sub">شمسی • مناسبت‌ها • تعطیلات رسمی</div></div>
     <div class="todaybox"><small>امروز به وقت ایران</small><strong id="todayText">در حال بارگذاری…</strong><small id="todayOccasion"></small></div>
   </header>
+  <section class="announcement">
+    <div><strong>📢 پیام روز</strong><p id="announcementText">به تقویم ایران خوش آمدید؛ روزهای مهم را از دست ندهید.</p></div>
+    <button id="editAnnouncement" type="button">ویرایش پیام</button>
+  </section>
+  <section class="vip-card">
+    <span class="vip-tag">عضویت ویژه</span><h2>⭐ تقویم ایران VIP</h2>
+    <p>۱۰۰ عضو اول رایگان خواهند بود.</p>
+    <p>اشتراک VIP یک‌ماهه است؛ جزئیات قیمت و فعال‌سازی به‌زودی اعلام می‌شود.</p>
+  </section>
   <div class="controls">
     <button id="prev" aria-label="ماه قبل">ماه قبل ←</button>
     <div class="monthtitle" id="monthTitle"></div>
@@ -132,6 +149,13 @@ function updateToday(){
 }
 document.getElementById('prev').onclick=()=>{viewMonth=(viewMonth+11)%12;render()};
 document.getElementById('next').onclick=()=>{viewMonth=(viewMonth+1)%12;render()};
+const welcome=document.getElementById('welcomeScreen');
+setTimeout(()=>welcome.classList.add('hide'),3000);
+document.getElementById('editAnnouncement').onclick=()=>{
+ const current=document.getElementById('announcementText').textContent;
+ const next=prompt('پیام جدید بالای تقویم را وارد کنید:',current);
+ if(next!==null && next.trim()) document.getElementById('announcementText').textContent=next.trim();
+};
 buildYear();updateToday();render();
 if(todayParts.year===1405){const x=allDays.find(x=>x.m===todayParts.month-1&&x.d===todayParts.day);if(x)showDetails(x)}
 </script>
