@@ -38,9 +38,20 @@ button:hover{border-color:var(--gold)}.monthtitle{font-size:21px;font-weight:bol
 .vip-card{margin:16px 0 22px;padding:18px;border:1px solid #80683d;border-radius:17px;background:linear-gradient(120deg,#302b24,#1b2635)}
 .vip-card h2{margin:0 0 8px;color:var(--gold);font-size:19px}.vip-card p{margin:5px 0;color:#e6dfd1;line-height:1.8}.vip-tag{display:inline-block;background:#5b4828;color:#ffe1a0;border-radius:20px;padding:4px 10px;font-size:11px;margin-bottom:8px}
 @media(max-width:600px){.announcement{padding:14px}.vip-card{padding:15px}}
+.vip-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.vip-actions button{background:linear-gradient(120deg,#80602c,#4e3b24);border-color:#b18a4d;color:#fff4d8}
+.vip-panel{display:none;margin:14px 0 22px;padding:17px;border:1px solid #80683d;border-radius:17px;background:var(--panel)}
+.vip-panel.show{display:block}.vip-panel h3{margin:0 0 12px;color:var(--gold)}
+.vip-panel label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}
+.vip-panel input,.vip-panel select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);font:inherit}
+.vip-panel .formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vip-panel .countdown{padding:12px;margin-top:12px;border-radius:12px;background:var(--panel2);line-height:1.9}
+.vip-small{font-size:11px;color:var(--muted);line-height:1.8}
+@media(max-width:600px){.vip-panel .formrow{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+<div class="welcome-screen" id="welcomeScreen"><div class="welcome-card"><div class="spark">🌟</div><h1>به تقویم ایران خوش آمدید</h1><p>همراه روزها و جشن‌های زیبای ایرانی</p></div></div>
 <div class="wrap">
   <header class="top">
     <div><div class="brand">تقویم <span>ایران</span></div><div class="sub">شمسی • مناسبت‌ها • تعطیلات رسمی</div></div>
@@ -53,7 +64,26 @@ button:hover{border-color:var(--gold)}.monthtitle{font-size:21px;font-weight:bol
   <section class="vip-card">
     <span class="vip-tag">عضویت ویژه</span><h2>⭐ تقویم ایران VIP</h2>
     <p>۱۰۰ عضو اول رایگان خواهند بود.</p>
-    <p>اشتراک VIP یک‌ماهه است؛ جزئیات قیمت و فعال‌سازی به‌زودی اعلام می‌شود.</p>
+    <p>با VIP می‌توانی رنگ تقویم را عوض کنی، تولد ثبت کنی و شمارش معکوس جشن‌ها را ببینی.</p>
+    <p class="vip-small">فعلاً پرداخت فعال نیست؛ این دکمه نسخه آزمایشی VIP را روی همین دستگاه فعال می‌کند.</p>
+    <div class="vip-actions"><button id="activateVip" type="button">فعال‌سازی VIP آزمایشی</button></div>
+  </section>
+  <section class="vip-panel" id="vipPanel">
+    <h3>✨ امکانات VIP</h3>
+    <label for="themeSelect">رنگ‌بندی تقویم</label>
+    <select id="themeSelect"><option value="blue">آبی شبانه</option><option value="purple">بنفش</option><option value="green">سبز زمردی</option><option value="rose">صورتی</option><option value="gold">طلایی</option></select>
+    <div class="formrow">
+      <div><label for="birthdayInput">تاریخ تولدت</label><input id="birthdayInput" type="date"></div>
+      <div><label for="birthdayName">نام (اختیاری)</label><input id="birthdayName" type="text" maxlength="30" placeholder="مثلاً روند"></div>
+    </div>
+    <button id="saveBirthday" type="button" style="margin-top:10px">ذخیره تولد</button>
+    <div class="countdown" id="birthdayCountdown">تاریخ تولدت را ثبت کن تا شمارش معکوس نمایش داده شود.</div>
+    <h3 style="margin-top:20px">🎉 شمارش معکوس جشن‌ها</h3>
+    <p class="vip-small">می‌توانی نوروز یا هر جشن دلخواهی را اضافه کنی. اطلاعات فعلاً فقط روی همین دستگاه ذخیره می‌شود.</p>
+    <label for="eventName">نام جشن</label><input id="eventName" type="text" maxlength="40" placeholder="مثلاً نوروز">
+    <label for="eventDate">تاریخ جشن</label><input id="eventDate" type="date">
+    <button id="addEvent" type="button" style="margin-top:10px">افزودن شمارش معکوس</button>
+    <div id="eventCountdowns"></div>
   </section>
   <div class="controls">
     <button id="prev" aria-label="ماه قبل">ماه قبل ←</button>
@@ -151,6 +181,75 @@ document.getElementById('prev').onclick=()=>{viewMonth=(viewMonth+11)%12;render(
 document.getElementById('next').onclick=()=>{viewMonth=(viewMonth+1)%12;render()};
 const welcome=document.getElementById('welcomeScreen');
 setTimeout(()=>welcome.classList.add('hide'),3000);
+
+const vipPanel=document.getElementById('vipPanel');
+const themes={
+ blue:['#0b1220','#131e30','#1a2940','#f2c879'],
+ purple:['#160f24','#241936','#35234a','#d7a8ff'],
+ green:['#0b1c19','#132c25','#1d4035','#8ee5b7'],
+ rose:['#24131b','#38202c','#512b3c','#ffacc8'],
+ gold:['#211a0d','#332813','#4a391b','#f4d58a']
+};
+function applyTheme(name){
+ const t=themes[name]||themes.blue,root=document.documentElement;
+ root.style.setProperty('--bg',t[0]);root.style.setProperty('--panel',t[1]);root.style.setProperty('--panel2',t[2]);root.style.setProperty('--gold',t[3]);
+ document.body.style.background='radial-gradient(circle at 15% 0%, '+t[2]+' 0,transparent 35%),'+t[0];
+}
+function isVip(){return localStorage.getItem('iranCalendarVipDemo')==='yes'}
+function showVip(){
+ vipPanel.classList.add('show');
+ document.getElementById('activateVip').textContent='VIP آزمایشی فعال است ✓';
+ document.getElementById('activateVip').disabled=true;
+ document.getElementById('themeSelect').value=localStorage.getItem('iranCalendarTheme')||'blue';
+ applyTheme(document.getElementById('themeSelect').value);
+ const saved=JSON.parse(localStorage.getItem('iranCalendarBirthday')||'null');
+ if(saved){document.getElementById('birthdayInput').value=saved.date;document.getElementById('birthdayName').value=saved.name||'';updateBirthdayCountdown(saved.date,saved.name)}
+ renderEvents();
+}
+document.getElementById('activateVip').onclick=()=>{
+ localStorage.setItem('iranCalendarVipDemo','yes');showVip();
+ alert('VIP آزمایشی فعال شد! امکانات روی همین دستگاه در دسترس است.');
+};
+document.getElementById('themeSelect').onchange=e=>{
+ localStorage.setItem('iranCalendarTheme',e.target.value);applyTheme(e.target.value);
+};
+function daysUntil(dateText){
+ const now=new Date(),target=new Date(dateText+'T00:00:00');
+ const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ return Math.ceil((target-today)/86400000);
+}
+function updateBirthdayCountdown(dateText,name){
+ if(!dateText)return;
+ const b=new Date(dateText+'T00:00:00'),now=new Date();
+ let next=new Date(now.getFullYear(),b.getMonth(),b.getDate());
+ if(next<new Date(now.getFullYear(),now.getMonth(),now.getDate()))next.setFullYear(next.getFullYear()+1);
+ const days=Math.ceil((next-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);
+ document.getElementById('birthdayCountdown').textContent=(name?name+'، ':'')+(days===0?'تولدت مبارک! 🎂':'تا تولدت '+fa(days)+' روز مانده 🎂');
+}
+document.getElementById('saveBirthday').onclick=()=>{
+ const date=document.getElementById('birthdayInput').value,name=document.getElementById('birthdayName').value.trim();
+ if(!date){alert('اول تاریخ تولد را انتخاب کن.');return}
+ localStorage.setItem('iranCalendarBirthday',JSON.stringify({date,name}));
+ updateBirthdayCountdown(date,name);
+ alert('تاریخ تولد ذخیره شد.');
+};
+function renderEvents(){
+ const list=JSON.parse(localStorage.getItem('iranCalendarEvents')||'[]'),box=document.getElementById('eventCountdowns');box.innerHTML='';
+ if(!list.length){box.innerHTML='<p class="vip-small">هنوز جشنی اضافه نشده است.</p>';return}
+ list.forEach((ev,i)=>{
+  const days=daysUntil(ev.date),item=document.createElement('div');item.className='countdown';
+  const title=document.createElement('strong');title.textContent=ev.name+' — '+(days<0?'تاریخ گذشته':days===0?'امروز است 🎉':' '+fa(days)+' روز مانده');
+  const del=document.createElement('button');del.textContent='حذف';del.style.marginRight='10px';del.onclick=()=>{const a=JSON.parse(localStorage.getItem('iranCalendarEvents')||'[]');a.splice(i,1);localStorage.setItem('iranCalendarEvents',JSON.stringify(a));renderEvents()};
+  item.append(title,del);box.appendChild(item);
+ });
+}
+document.getElementById('addEvent').onclick=()=>{
+ const name=document.getElementById('eventName').value.trim(),date=document.getElementById('eventDate').value;
+ if(!name||!date){alert('نام جشن و تاریخ آن را وارد کن.');return}
+ const list=JSON.parse(localStorage.getItem('iranCalendarEvents')||'[]');list.push({name,date});
+ localStorage.setItem('iranCalendarEvents',JSON.stringify(list));document.getElementById('eventName').value='';document.getElementById('eventDate').value='';renderEvents();
+};
+if(isVip())showVip();
 document.getElementById('editAnnouncement').onclick=()=>{
  const current=document.getElementById('announcementText').textContent;
  const next=prompt('پیام جدید بالای تقویم را وارد کنید:',current);
