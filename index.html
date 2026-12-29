@@ -73,7 +73,11 @@ button:hover{border-color:var(--gold)}.monthtitle{font-size:21px;font-weight:bol
     <label for="themeSelect">رنگ‌بندی تقویم</label>
     <select id="themeSelect"><option value="blue">آبی شبانه</option><option value="purple">بنفش</option><option value="green">سبز زمردی</option><option value="rose">صورتی</option><option value="gold">طلایی</option></select>
     <div class="formrow">
-      <div><label for="birthdayInput">تاریخ تولدت</label><input id="birthdayInput" type="text" inputmode="numeric" placeholder="مثلاً ۱۳۸۹/۰۵/۲۰"></div>
+      <div><label>تاریخ تولدت (شمسی)</label><div class="formrow">
+        <input id="birthdayYear" type="number" inputmode="numeric" min="1200" max="1600" placeholder="سال">
+        <input id="birthdayMonth" type="number" inputmode="numeric" min="1" max="12" placeholder="ماه">
+        <input id="birthdayDay" type="number" inputmode="numeric" min="1" max="31" placeholder="روز">
+      </div></div>
       <div><label for="birthdayName">نام (اختیاری)</label><input id="birthdayName" type="text" maxlength="30" placeholder="مثلاً روند"></div>
     </div>
     <button id="saveBirthday" type="button" style="margin-top:10px">ذخیره تولد</button>
@@ -203,7 +207,7 @@ function showVip(){
  document.getElementById('themeSelect').value=localStorage.getItem('iranCalendarTheme')||'blue';
  applyTheme(document.getElementById('themeSelect').value);
  const saved=JSON.parse(localStorage.getItem('iranCalendarBirthday')||'null');
- if(saved){document.getElementById('birthdayInput').value=saved.date;document.getElementById('birthdayName').value=saved.name||'';updateBirthdayCountdown(saved.date,saved.name)}
+ if(saved){const p=saved.date.split('/');document.getElementById('birthdayYear').value=p[0];document.getElementById('birthdayMonth').value=p[1];document.getElementById('birthdayDay').value=p[2];document.getElementById('birthdayName').value=saved.name||'';updateBirthdayCountdown(saved.date,saved.name)}
  renderEvents();
 }
 document.getElementById('activateVip').onclick=()=>{
