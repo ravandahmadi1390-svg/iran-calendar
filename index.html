@@ -43,7 +43,7 @@
 .comment-body{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.9}
 
 .comment-empty{color:var(--muted);font-size:13px;text-align:center;padding:18px}
-.admin-access{margin:0 0 18px}
+.admin-access{display:none}
 .admin-open{background:#252b49;border:1px solid #9b6cff66;color:#e7ddff;border-radius:10px;padding:9px 14px;font:inherit;cursor:pointer}
 .admin-panel{display:grid;gap:10px;margin-top:12px;padding:15px;background:#0b1022;border:1px solid #9b6cff55;border-radius:14px}
 .admin-panel[hidden]{display:none}
@@ -331,6 +331,7 @@ const adminPassword=document.getElementById('admin-password');
 const adminStatus=document.getElementById('admin-status');
 const adminLogout=document.getElementById('admin-logout');
 adminOpen.addEventListener('click',()=>{adminPanel.hidden=!adminPanel.hidden;});
+if(location.hash==='#support'){adminPanel.hidden=false;adminPanel.closest('.admin-access').style.display='block';}
 async function refreshAdminState(){
   const {data:{user}}=await supabase.auth.getUser();
   const isAdmin=!!user && user.email?.toLowerCase()===adminEmail.toLowerCase() && user.app_metadata?.role==='admin';
