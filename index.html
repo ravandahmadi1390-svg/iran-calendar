@@ -23,6 +23,8 @@
 .welcome-line:after{content:'';display:block;height:100%;width:0;background:linear-gradient(90deg,#9b6cff,#4e8dff);animation:welcomeLoad 4s linear forwards}
 @keyframes welcomeLoad{to{width:100%}}@keyframes welcomePop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:430px){.hero{padding:26px 19px}.hero:after{font-size:75px;left:1%}.grid{gap:11px}.cover{height:120px;font-size:50px}.info{padding:11px}.info h3{font-size:14px}}
+
+.game-icon{width:100%;height:100%;object-fit:cover;display:block;border-radius:0}.cover:has(.game-icon){font-size:0}.cover .game-icon:not([src]){opacity:0}
 </style>
 </head>
 <body>
@@ -170,6 +172,37 @@
 const input=document.getElementById('search'),cards=[...document.querySelectorAll('.card')],empty=document.getElementById('empty');
 window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('welcome').classList.add('hide'),4000)});
 input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();let shown=0;cards.forEach(card=>{const match=card.dataset.name.toLowerCase().includes(q);card.style.display=match?'':'none';if(match)shown++});empty.style.display=shown?'none':'block'});
+
+
+async function loadOfficialGameIcons(){
+ const items=[...document.querySelectorAll('#games .card, #all-games .card')];
+ const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ let index=0;
+ async function worker(){
+  while(index<items.length){
+   const card=items[index++], title=card.querySelector('h3')?.textContent?.trim();
+   if(!title) continue;
+   let cover=card.querySelector('.cover');
+   let img=cover.querySelector('img');
+   if(!img){img=document.createElement('img');img.className='game-icon';img.alt='آیکون رسمی '+title;cover.replaceChildren(img);}
+   if(img.src && img.src.startsWith('https://play-lh.googleusercontent.com/')) continue;
+   try{
+    const store='https://play.google.com/store/search?c=apps&hl=en&gl=US&q='+encodeURIComponent(title);
+    const proxy='https://api.allorigins.win/raw?url='+encodeURIComponent(store);
+    const response=await fetch(proxy,{signal:AbortSignal.timeout(12000)});
+    if(!response.ok) throw new Error('store lookup failed');
+    const page=await response.text();
+    const doc=new DOMParser().parseFromString(page,'text/html');
+    const candidates=[...doc.querySelectorAll('img')].map(el=>el.getAttribute('src')||el.getAttribute('data-src')||'').filter(src=>src.includes('play-lh.googleusercontent.com'));
+    const icon=candidates.find(src=>!/(content.?rating|screenshot)/i.test(src));
+    if(icon){img.src=icon;img.loading='lazy';}
+   }catch(e){img.alt='تصویر در فروشگاه گوگل‌پلی: '+title;}
+   await wait(120);
+  }
+ }
+ await Promise.all(Array.from({length:5},worker));
+}
+document.addEventListener('DOMContentLoaded',loadOfficialGameIcons);
 
 </script>
 </body></html>
