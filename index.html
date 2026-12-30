@@ -15,15 +15,6 @@
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.card{background:linear-gradient(160deg,#1a203b,#111629);border:1px solid var(--line);border-radius:19px;overflow:hidden;transition:.2s;min-width:0}.card:hover{transform:translateY(-4px);border-color:#9b6cff88;box-shadow:0 12px 30px #0004}.cover{height:145px;display:grid;place-items:center;font-size:62px;background:linear-gradient(135deg,#2c2354,#17375a);position:relative;overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover;display:block}.cover:after{content:'ANDROID';position:absolute;bottom:10px;right:12px;font-size:10px;letter-spacing:1px;color:#ffffffa8}.card:nth-child(2) .cover{background:linear-gradient(135deg,#563021,#25244e)}.card:nth-child(3) .cover{background:linear-gradient(135deg,#164c4b,#24234e)}.card:nth-child(4) .cover{background:linear-gradient(135deg,#47315e,#243c65)}.info{padding:14px}.info h3{margin:0 0 5px;font-size:16px}.info p{margin:0 0 13px;color:var(--muted);font-size:12px}.btn{display:block;text-align:center;text-decoration:none;color:white;background:linear-gradient(100deg,var(--purple),var(--blue));padding:9px 10px;border-radius:11px;font-size:13px;font-weight:700}.empty{display:none;text-align:center;color:var(--muted);padding:30px}.footer{text-align:center;color:#8188a6;font-size:12px;padding:40px 0 25px}
 #welcome{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#38246f,#090b18 70%);transition:opacity .55s ease,visibility .55s ease}
 #welcome.hide{opacity:0;visibility:hidden;pointer-events:none}
-#age-gate{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 50% 30%,#302064,#090b18 72%)}
-#age-gate[hidden]{display:none}
-.age-box{width:min(440px,100%);text-align:center;padding:30px 22px;border:1px solid #a477ff55;border-radius:24px;background:linear-gradient(160deg,#1b2040,#101528);box-shadow:0 24px 80px #0008}
-.age-box h2{margin:0 0 10px;font-size:clamp(23px,6vw,32px);color:#fff}
-.age-box p{color:#c7cbea;margin:0 0 22px}
-.age-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.age-actions button{border:0;border-radius:12px;padding:13px 10px;font:700 15px Vazirmatn,Tahoma,sans-serif;color:#fff;cursor:pointer;background:linear-gradient(100deg,#9b6cff,#4e8dff)}
-.age-actions button:last-child{background:#303650}
-.age-denied{color:#ffb4b4!important;margin-top:18px!important;margin-bottom:0!important;font-weight:700}
 .welcome-box{text-align:center;padding:35px 25px;animation:welcomePop .7s ease both}
 .welcome-pad{font-size:76px;display:block;filter:drop-shadow(0 10px 24px #8e63ff88);margin-bottom:14px}
 .welcome-box h2{font-size:clamp(28px,7vw,46px);margin:0;background:linear-gradient(90deg,#fff,#c8a9ff,#73b8ff);color:transparent;background-clip:text}
@@ -70,18 +61,6 @@
 </style>
 </head>
 <body>
-<div id="age-gate" role="dialog" aria-modal="true" aria-labelledby="age-title">
- <div class="age-box">
-  <span class="welcome-pad">🔞</span>
-  <h2 id="age-title">سن شما چقدر است؟</h2>
-  <p>برای ورود به گیم‌لند، یکی از گزینه‌ها را انتخاب کنید.</p>
-  <div class="age-actions">
-   <button id="age-14-plus" type="button">۱۴ سال یا بیشتر</button>
-   <button id="age-under-14" type="button">کمتر از ۱۴ سال</button>
-  </div>
-  <p id="age-denied" class="age-denied" hidden>متأسفیم؛ ورود به گیم‌لند برای افراد زیر ۱۴ سال مجاز نیست.</p>
- </div>
-</div>
 <div id="welcome" role="dialog" aria-label="به گیم لند خوش آمدید"><div class="welcome-box"><span class="welcome-pad">🎮</span><h2>به گیم لند خوش آمدید</h2><p>دنیای بازی‌ها اینجاست!</p><div class="welcome-line"></div></div></div>
 <header class="top wrap"><label class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="اسم بازی مورد نظرت رو جستجو کن..." aria-label="جستجوی بازی"></label></header>
 <main class="wrap">
@@ -96,8 +75,6 @@
 
 <section style="margin-top:42px"><div class="section-head"><h2>🎮 تمام بازی‌های گیم‌لند</h2><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="tag">126+ بازی</span><button type="button" class="btn" id="games-toggle" aria-expanded="false" style="border:0;cursor:pointer;font:inherit;padding:7px 14px">نمایش همه بازی‌ها</button></div></div><div class="grid" id="all-games" data-view="preview"><article class="card" data-name="subway surfers"><div class="cover">🚇</div><div class="info"><h3>Subway Surfers</h3><p>بازی اندروید</p><a class="btn" href="https://farsroid.com/?s=Subway%20Surfers" target="_blank" rel="noopener noreferrer">جستجو و دانلود</a></div></article>
 <article class="card" data-name="free fire"><div class="cover">🔥</div><div class="info"><h3>Free Fire</h3><p>بازی اندروید</p><a class="btn" href="https://farsroid.com/?s=Free%20Fire" target="_blank" rel="noopener noreferrer">جستجو در فارسروید</a></div></article>
-<article class="card" data-name="pubg mobile"><div class="cover">🎯</div><div class="info"><h3>PUBG Mobile</h3><p>بازی اندروید</p><span class="btn" aria-disabled="true">پیوند دانلود نمایش داده نمی‌شود</span></div></article>
-<article class="card" data-name="call of duty mobile"><div class="cover">🪖</div><div class="info"><h3>Call of Duty Mobile</h3><p>بازی اندروید</p><span class="btn" aria-disabled="true">پیوند دانلود نمایش داده نمی‌شود</span></div></article>
 <article class="card" data-name="clash of clans"><div class="cover">🏰</div><div class="info"><h3>Clash of Clans</h3><p>بازی اندروید</p><a class="btn" href="https://farsroid.com/?s=Clash%20of%20Clans" target="_blank" rel="noopener noreferrer">جستجو و دانلود</a></div></article>
 <article class="card" data-name="clash royale"><div class="cover">⚔️</div><div class="info"><h3>Clash Royale</h3><p>بازی اندروید</p><a class="btn" href="https://farsroid.com/?s=Clash%20Royale" target="_blank" rel="noopener noreferrer">جستجو و دانلود</a></div></article>
 <article class="card" data-name="brawl stars"><div class="cover">⭐</div><div class="info"><h3>Brawl Stars</h3><p>بازی اندروید</p><a class="btn" href="https://farsroid.com/?s=Brawl%20Stars" target="_blank" rel="noopener noreferrer">جستجو و دانلود</a></div></article>
@@ -162,8 +139,6 @@
 <article class="card" data-name="arena of valor"><div class="cover">🏟️</div><div class="info"><h3>Arena of Valor</h3><p>بازی اندروید</p><a class="btn" href="https://farsroid.com/?s=Arena%20of%20Valor" target="_blank" rel="noopener noreferrer">جستجو و دانلود</a></div></article>
 <article class="card" data-name="rise of kingdoms"><div class="cover">🏛️</div><div class="info"><h3>Rise of Kingdoms</h3><p>بازی اندروید</p><a class="btn" href="https://farsroid.com/?s=Rise%20of%20Kingdoms" target="_blank" rel="noopener noreferrer">جستجو و دانلود</a></div></article>
 <article class="card" data-name="lords mobile"><div class="cover">👑</div><div class="info"><h3>Lords Mobile</h3><p>بازی اندروید</p><a class="btn" href="https://farsroid.com/?s=Lords%20Mobile" target="_blank" rel="noopener noreferrer">جستجو و دانلود</a></div></article>
-<article class="card" data-name="state of survival"><div class="cover">🧟</div><div class="info"><h3>State of Survival</h3><p>بازی اندروید</p><span class="btn" aria-disabled="true">پیوند دانلود نمایش داده نمی‌شود</span></div></article>
-<article class="card" data-name="last day on earth"><div class="cover">🌆</div><div class="info"><h3>Last Day on Earth</h3><p>بازی اندروید</p><span class="btn" aria-disabled="true">پیوند دانلود نمایش داده نمی‌شود</span></div></article>
 <article class="card" data-name="白猫プロジェクト"><div class="cover">🐈</div><div class="info"><h3>白猫プロジェクト</h3><p>بازی اندروید</p><a class="btn" href="https://farsroid.com/?s=%E7%99%BD%E7%8C%AB%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88" target="_blank" rel="noopener noreferrer">جستجو و دانلود</a></div></article>
 <article class="card" data-name="plants vs zombies 2"><div class="cover">🌱</div><div class="info"><h3>Plants vs Zombies 2</h3><p>بازی اندروید</p><a class="btn" href="https://farsroid.com/?s=Plants%20vs%20Zombies%202" target="_blank" rel="noopener noreferrer">جستجو و دانلود</a></div></article>
 <article class="card" data-name=" diep.io"><div class="cover">🟣</div><div class="info"><h3> diep.io</h3><p>بازی اندروید</p><a class="btn" href="https://farsroid.com/?s=diep.io" target="_blank" rel="noopener noreferrer">جستجو و دانلود</a></div></article>
@@ -171,11 +146,7 @@
 <article class="card" data-name="agar.io"><div class="cover">🔵</div><div class="info"><h3>Agar.io</h3><p>بازی اندروید</p><a class="btn" href="https://farsroid.com/?s=Agar.io" target="_blank" rel="noopener noreferrer">جستجو و دانلود</a></div></article>
 <article class="card" data-name="paper.io 2"><div class="cover">📄</div><div class="info"><h3>Paper.io 2</h3><p>بازی اندروید</p><a class="btn" href="https://farsroid.com/?s=Paper.io%202" target="_blank" rel="noopener noreferrer">جستجو و دانلود</a></div></article>
 <article class="card" data-name="hole.io"><div class="cover">🕳️</div><div class="info"><h3>Hole.io</h3><p>بازی اندروید</p><a class="btn" href="https://farsroid.com/?s=Hole.io" target="_blank" rel="noopener noreferrer">جستجو و دانلود</a></div></article>
-<article class="card" data-name="dude theft wars"><div class="cover">🚓</div><div class="info"><h3>Dude Theft Wars</h3><p>بازی اندروید</p><span class="btn" aria-disabled="true">پیوند دانلود نمایش داده نمی‌شود</span></div></article>
-<article class="card" data-name="gangstar vegas"><div class="cover">🌃</div><div class="info"><h3>Gangstar Vegas</h3><p>بازی اندروید</p><span class="btn" aria-disabled="true">پیوند دانلود نمایش داده نمی‌شود</span></div></article>
 <article class="card" data-name="payback 2"><div class="cover">💥</div><div class="info"><h3>Payback 2</h3><p>بازی اندروید</p><a class="btn" href="https://farsroid.com/?s=Payback%202" target="_blank" rel="noopener noreferrer">جستجو در فارسروید</a></div></article>
-<article class="card" data-name="gangstar new orleans"><div class="cover">🏙️</div><div class="info"><h3>Gangstar New Orleans</h3><p>بازی اندروید</p><span class="btn" aria-disabled="true">پیوند دانلود نمایش داده نمی‌شود</span></div></article>
-<article class="card" data-name="madout2 bigcityonline"><div class="cover">🚘</div><div class="info"><h3>MadOut2 BigCityOnline</h3><p>بازی اندروید</p><span class="btn" aria-disabled="true">پیوند دانلود نمایش داده نمی‌شود</span></div></article>
 <article class="card" data-name="off the road"><div class="cover">🛻</div><div class="info"><h3>Off The Road</h3><p>بازی اندروید</p><a class="btn" href="https://farsroid.com/?s=Off%20The%20Road" target="_blank" rel="noopener noreferrer">جستجو و دانلود</a></div></article>
 <article class="card" data-name="truckers of europe 3"><div class="cover">🚛</div><div class="info"><h3>Truckers of Europe 3</h3><p>بازی اندروید</p><a class="btn" href="https://farsroid.com/?s=Truckers%20of%20Europe%203" target="_blank" rel="noopener noreferrer">جستجو و دانلود</a></div></article>
 <article class="card" data-name="bus simulator: ultimate"><div class="cover">🚌</div><div class="info"><h3>Bus Simulator: Ultimate</h3><p>بازی اندروید</p><a class="btn" href="https://farsroid.com/?s=Bus%20Simulator%3A%20Ultimate" target="_blank" rel="noopener noreferrer">جستجو و دانلود</a></div></article>
@@ -258,38 +229,6 @@ gamesToggle.addEventListener('click',()=>{
  allGames.dataset.view=showAll?'all':'preview';
  gamesToggle.textContent=showAll?'نمایش چهار بازی':'نمایش همه بازی‌ها';
  gamesToggle.setAttribute('aria-expanded',String(showAll));
-});
-const ageGate=document.getElementById('age-gate');
-const agePlus=document.getElementById('age-14-plus');
-const ageUnder=document.getElementById('age-under-14');
-const restrictedGameNames=['free fire','pubg mobile','call of duty mobile','mini militia','state of survival','last day on earth','dude theft wars','gangstar vegas','payback 2','gangstar new orleans','madout2 bigcityonline'];
-function applyAgeView(level){
- const restricted=new Set(restrictedGameNames);
- document.querySelectorAll('.card').forEach(card=>{
-  const name=(card.dataset.name||card.querySelector('h3')?.textContent||'').trim().toLowerCase();
-  card.hidden=level==='under14' && restricted.has(name);
- });
- document.querySelectorAll('.grid').forEach(grid=>{
-  const visible=[...grid.querySelectorAll('.card')].some(card=>!card.hidden);
-  const empty=grid.parentElement?.querySelector('.empty');
-  if(empty && !visible) empty.style.display='block';
- });
-}
-const savedAge=sessionStorage.getItem('gameland-age-level');
-if(savedAge==='14plus' || savedAge==='under14'){
- applyAgeView(savedAge);
- ageGate.hidden=true;
-}
-agePlus.addEventListener('click',()=>{
- sessionStorage.setItem('gameland-age-level','14plus');
- sessionStorage.removeItem('gameland-age-ok');
- applyAgeView('14plus');
- ageGate.hidden=true;
-});
-ageUnder.addEventListener('click',()=>{
- sessionStorage.setItem('gameland-age-level','under14');
- applyAgeView('under14');
- ageGate.hidden=true;
 });
 window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('welcome').classList.add('hide'),4000)});
 input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();let shown=0;cards.forEach(card=>{const match=card.dataset.name.toLowerCase().includes(q);card.style.display=match?'':'none';if(match)shown++});empty.style.display=shown?'none':'block'});
