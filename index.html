@@ -25,6 +25,24 @@
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:430px){.hero{padding:26px 19px}.hero:after{font-size:75px;left:1%}.grid{gap:11px}.cover{height:120px;font-size:50px}.info{padding:11px}.info h3{font-size:14px}}
 
 .game-icon{width:100%;height:100%;object-fit:cover;display:block;border-radius:0}.cover:has(.game-icon){font-size:0}.cover .game-icon:not([src]){opacity:0}
+
+/* Comments */
+.comments-section{margin:42px 0 20px;padding:22px;background:linear-gradient(160deg,#171d35,#101528);border:1px solid #ffffff18;border-radius:22px}
+.comments-section h2{margin:0;font-size:21px}
+.comments-note{color:var(--muted);font-size:12px;line-height:1.9;margin:8px 0 18px}
+.comment-form{display:grid;gap:10px;margin-bottom:20px}
+.comment-form input,.comment-form textarea{width:100%;background:#0b1022;color:#fff;border:1px solid #ffffff20;border-radius:12px;padding:12px;font:inherit;outline:none}
+.comment-form textarea{min-height:100px;resize:vertical}
+.comment-form input:focus,.comment-form textarea:focus{border-color:var(--purple)}
+.comment-submit{border:0;cursor:pointer;font:inherit}
+.comment-submit:disabled{opacity:.55;cursor:wait}
+.comment-status{font-size:13px;color:#cbb6ff;min-height:20px}
+.comment-list{display:grid;gap:11px}
+.comment-item{background:#ffffff08;border:1px solid #ffffff12;border-radius:14px;padding:13px}
+.comment-meta{display:flex;justify-content:space-between;gap:10px;color:#c5b2ff;font-size:12px;margin-bottom:7px}
+.comment-body{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.9}
+.comment-empty{color:var(--muted);font-size:13px;text-align:center;padding:18px}
+
 </style>
 </head>
 <body>
@@ -167,6 +185,19 @@
 <article class="card" data-name="castlevania symphony of the night"><div class="cover">🦇</div><div class="info"><h3>Castlevania Symphony of the Night</h3><p>بازی اندروید</p><a class="btn" href="https://farsroid.com/?s=Castlevania%20Symphony%20of%20the%20Night" target="_blank" rel="noopener noreferrer">جستجو و دانلود</a></div></article>
 <article class="card" data-name="vampire survivors"><div class="cover">🧛</div><div class="info"><h3>Vampire Survivors</h3><p>بازی اندروید</p><a class="btn" href="https://farsroid.com/?s=Vampire%20Survivors" target="_blank" rel="noopener noreferrer">جستجو و دانلود</a></div></article></div></section>
 </main>
+
+<section class="comments-section" id="comments">
+  <div class="section-head"><h2>💬 نظرات کاربران</h2><span class="tag" id="comment-count">در حال بارگذاری…</span></div>
+  <p class="comments-note">نظرت رو درباره گیم‌لند بنویس. برای حفظ حریم خصوصی، از نام مستعار استفاده کن و اطلاعات شخصی‌ات رو ننویس.</p>
+  <form class="comment-form" id="comment-form">
+    <input id="comment-name" maxlength="30" minlength="1" placeholder="نام مستعار" autocomplete="nickname" required>
+    <textarea id="comment-text" maxlength="500" minlength="1" placeholder="دیدگاهت رو بنویس…" required></textarea>
+    <button class="btn comment-submit" id="comment-submit" type="submit">ارسال دیدگاه</button>
+    <div class="comment-status" id="comment-status" role="status" aria-live="polite"></div>
+  </form>
+  <div class="comment-list" id="comment-list"><div class="comment-empty">در حال دریافت دیدگاه‌ها…</div></div>
+</section>
+
 <footer class="footer wrap">گیم لند — دنیای بازی‌های اندروید 🎮</footer>
 <script>
 const input=document.getElementById('search'),cards=[...document.querySelectorAll('.card')],empty=document.getElementById('empty');
@@ -210,4 +241,60 @@ async function loadOfficialGameIcons(){
 document.addEventListener('DOMContentLoaded',loadOfficialGameIcons);
 
 </script>
+
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.1';
+const supabase = createClient(
+  'https://npndisrqtqbxqlmdlwpj.supabase.co',
+  'sb_publishable_cx-ddabiwnq6OTAfKWKTSA_9UgqVBga'
+);
+const list = document.getElementById('comment-list');
+const count = document.getElementById('comment-count');
+const form = document.getElementById('comment-form');
+const status = document.getElementById('comment-status');
+const submit = document.getElementById('comment-submit');
+const escapeText = value => String(value ?? '');
+const dateText = value => new Date(value).toLocaleString('fa-IR', {dateStyle:'medium', timeStyle:'short'});
+async function loadComments(){
+  const {data,error} = await supabase.from('comments')
+    .select('id,display_name,body,created_at')
+    .order('created_at',{ascending:false}).limit(50);
+  if(error){
+    list.replaceChildren();
+    const el=document.createElement('div'); el.className='comment-empty';
+    el.textContent='دریافت دیدگاه‌ها با خطا روبه‌رو شد. کمی بعد دوباره امتحان کن.';
+    list.append(el); count.textContent='نظرات'; return;
+  }
+  count.textContent=(data.length.toLocaleString('fa-IR'))+' دیدگاه';
+  list.replaceChildren();
+  if(!data.length){
+    const el=document.createElement('div'); el.className='comment-empty';
+    el.textContent='هنوز دیدگاهی ثبت نشده؛ اولین نفر باش!';
+    list.append(el); return;
+  }
+  for(const item of data){
+    const card=document.createElement('article'); card.className='comment-item';
+    const meta=document.createElement('div'); meta.className='comment-meta';
+    const name=document.createElement('strong'); name.textContent=escapeText(item.display_name);
+    const date=document.createElement('time'); date.textContent=dateText(item.created_at);
+    meta.append(name,date);
+    const body=document.createElement('div'); body.className='comment-body'; body.textContent=escapeText(item.body);
+    card.append(meta,body); list.append(card);
+  }
+}
+form.addEventListener('submit',async event=>{
+  event.preventDefault();
+  const display_name=document.getElementById('comment-name').value.trim();
+  const body=document.getElementById('comment-text').value.trim();
+  if(!display_name || !body) return;
+  submit.disabled=true; status.textContent='در حال ارسال…';
+  const {error}=await supabase.from('comments').insert({display_name,body});
+  submit.disabled=false;
+  if(error){status.textContent='ارسال انجام نشد؛ دوباره تلاش کن.';return;}
+  form.reset(); status.textContent='دیدگاهت ثبت شد. ممنون!';
+  await loadComments();
+});
+loadComments();
+</script>
+
 </body></html>
