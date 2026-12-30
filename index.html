@@ -295,6 +295,7 @@ const dateText = value => new Date(value).toLocaleString('fa-IR', {dateStyle:'me
 async function loadComments(){
   const {data:{user:viewer}} = await supabase.auth.getUser();
   const viewerId=viewer?.id ?? null;
+  const isAdmin=!!viewer && viewer.email?.toLowerCase()===adminEmail.toLowerCase() && viewer.app_metadata?.role==='admin';
   const {data,error} = await supabase.from('comments')
     .select('id,user_id,display_name,body,created_at,author_role')
     .order('created_at',{ascending:false}).limit(50);
@@ -321,15 +322,17 @@ async function loadComments(){
     }
     const date=document.createElement('time'); date.textContent=dateText(item.created_at);
     meta.append(name,date);
-    if(viewerId && item.user_id===viewerId){
+    if(isAdmin || (viewerId && item.user_id===viewerId)){
       const del=document.createElement('button');
       del.type='button'; del.className='comment-delete'; del.textContent='حذف پیام';
       del.addEventListener('click',async()=>{
-        if(!confirm('فقط همین پیام خودت حذف شود؟')) return;
+        if(!confirm(isAdmin?'این پیام حذف شود؟':'فقط همین پیام خودت حذف شود؟')) return;
         del.disabled=true; del.textContent='در حال حذف…';
-        const {error:deleteError}=await supabase.from('comments').delete().eq('id',item.id).eq('user_id',viewerId);
+        let deletion=supabase.from('comments').delete().eq('id',item.id);
+        if(!isAdmin) deletion=deletion.eq('user_id',viewerId);
+        const {error:deleteError}=await deletion;
         if(deleteError){del.disabled=false;del.textContent='حذف پیام';status.textContent='حذف پیام انجام نشد؛ دوباره تلاش کن.';return;}
-        status.textContent='پیام خودت حذف شد.';
+        status.textContent='پیام حذف شد.';
         await loadComments();
       });
       meta.append(del);
