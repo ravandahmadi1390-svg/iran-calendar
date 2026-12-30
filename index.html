@@ -51,6 +51,7 @@
 .admin-actions{display:flex;gap:9px;flex-wrap:wrap}
 .admin-actions button{border:0;cursor:pointer;font:inherit}
 .admin-status{font-size:12px;color:#cbb6ff;min-height:20px}
+.comment-delete{border:1px solid #ef444466;background:#ef44441a;color:#fca5a5;border-radius:8px;padding:4px 9px;font:inherit;font-size:11px;cursor:pointer}.comment-delete:disabled{opacity:.55;cursor:wait}
 .support-badge{display:inline-flex;align-items:center;gap:4px;margin-right:7px;padding:3px 8px;border-radius:20px;background:#16a34a20;border:1px solid #22c55e88;color:#4ade80;font-size:11px;font-weight:800}
 
 
@@ -292,8 +293,10 @@ const submit = document.getElementById('comment-submit');
 const escapeText = value => String(value ?? '');
 const dateText = value => new Date(value).toLocaleString('fa-IR', {dateStyle:'medium', timeStyle:'short'});
 async function loadComments(){
+  const {data:{user:viewer}} = await supabase.auth.getUser();
+  const viewerId=viewer?.id ?? null;
   const {data,error} = await supabase.from('comments')
-    .select('id,display_name,body,created_at,author_role')
+    .select('id,user_id,display_name,body,created_at,author_role')
     .order('created_at',{ascending:false}).limit(50);
   if(error){
     list.replaceChildren();
@@ -318,6 +321,19 @@ async function loadComments(){
     }
     const date=document.createElement('time'); date.textContent=dateText(item.created_at);
     meta.append(name,date);
+    if(viewerId && item.user_id===viewerId){
+      const del=document.createElement('button');
+      del.type='button'; del.className='comment-delete'; del.textContent='حذف پیام';
+      del.addEventListener('click',async()=>{
+        if(!confirm('فقط همین پیام خودت حذف شود؟')) return;
+        del.disabled=true; del.textContent='در حال حذف…';
+        const {error:deleteError}=await supabase.from('comments').delete().eq('id',item.id).eq('user_id',viewerId);
+        if(deleteError){del.disabled=false;del.textContent='حذف پیام';status.textContent='حذف پیام انجام نشد؛ دوباره تلاش کن.';return;}
+        status.textContent='پیام خودت حذف شد.';
+        await loadComments();
+      });
+      meta.append(del);
+    }
     const body=document.createElement('div'); body.className='comment-body'; body.textContent=escapeText(item.body);
     card.append(meta,body); list.append(card);
   }
