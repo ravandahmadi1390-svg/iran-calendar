@@ -262,14 +262,34 @@ gamesToggle.addEventListener('click',()=>{
 const ageGate=document.getElementById('age-gate');
 const agePlus=document.getElementById('age-14-plus');
 const ageUnder=document.getElementById('age-under-14');
-const ageDenied=document.getElementById('age-denied');
-if(sessionStorage.getItem('gameland-age-ok')==='yes') ageGate.hidden=true;
+const restrictedGameNames=['free fire','pubg mobile','call of duty mobile','mini militia','state of survival','last day on earth','dude theft wars','gangstar vegas','payback 2','gangstar new orleans','madout2 bigcityonline'];
+function applyAgeView(level){
+ const restricted=new Set(restrictedGameNames);
+ document.querySelectorAll('.card').forEach(card=>{
+  const name=(card.dataset.name||card.querySelector('h3')?.textContent||'').trim().toLowerCase();
+  card.hidden=level==='under14' && restricted.has(name);
+ });
+ document.querySelectorAll('.grid').forEach(grid=>{
+  const visible=[...grid.querySelectorAll('.card')].some(card=>!card.hidden);
+  const empty=grid.parentElement?.querySelector('.empty');
+  if(empty && !visible) empty.style.display='block';
+ });
+}
+const savedAge=sessionStorage.getItem('gameland-age-level');
+if(savedAge==='14plus' || savedAge==='under14'){
+ applyAgeView(savedAge);
+ ageGate.hidden=true;
+}
 agePlus.addEventListener('click',()=>{
- sessionStorage.setItem('gameland-age-ok','yes');
+ sessionStorage.setItem('gameland-age-level','14plus');
+ sessionStorage.removeItem('gameland-age-ok');
+ applyAgeView('14plus');
  ageGate.hidden=true;
 });
 ageUnder.addEventListener('click',()=>{
- document.body.innerHTML='<main style="min-height:100vh;display:grid;place-items:center;padding:24px;background:#090b18;color:#fff;font-family:Tahoma,sans-serif;text-align:center"><div><div style="font-size:64px">⛔</div><h2>امکان ورود وجود ندارد</h2><p>ورود به گیم‌لند برای افراد زیر ۱۴ سال مجاز نیست.</p></div></main>';
+ sessionStorage.setItem('gameland-age-level','under14');
+ applyAgeView('under14');
+ ageGate.hidden=true;
 });
 window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('welcome').classList.add('hide'),4000)});
 input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();let shown=0;cards.forEach(card=>{const match=card.dataset.name.toLowerCase().includes(q);card.style.display=match?'':'none';if(match)shown++});empty.style.display=shown?'none':'block'});
