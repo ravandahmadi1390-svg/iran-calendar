@@ -15,6 +15,15 @@
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.card{background:linear-gradient(160deg,#1a203b,#111629);border:1px solid var(--line);border-radius:19px;overflow:hidden;transition:.2s;min-width:0}.card:hover{transform:translateY(-4px);border-color:#9b6cff88;box-shadow:0 12px 30px #0004}.cover{height:145px;display:grid;place-items:center;font-size:62px;background:linear-gradient(135deg,#2c2354,#17375a);position:relative;overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover;display:block}.cover:after{content:'ANDROID';position:absolute;bottom:10px;right:12px;font-size:10px;letter-spacing:1px;color:#ffffffa8}.card:nth-child(2) .cover{background:linear-gradient(135deg,#563021,#25244e)}.card:nth-child(3) .cover{background:linear-gradient(135deg,#164c4b,#24234e)}.card:nth-child(4) .cover{background:linear-gradient(135deg,#47315e,#243c65)}.info{padding:14px}.info h3{margin:0 0 5px;font-size:16px}.info p{margin:0 0 13px;color:var(--muted);font-size:12px}.btn{display:block;text-align:center;text-decoration:none;color:white;background:linear-gradient(100deg,var(--purple),var(--blue));padding:9px 10px;border-radius:11px;font-size:13px;font-weight:700}.empty{display:none;text-align:center;color:var(--muted);padding:30px}.footer{text-align:center;color:#8188a6;font-size:12px;padding:40px 0 25px}
 #welcome{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#38246f,#090b18 70%);transition:opacity .55s ease,visibility .55s ease}
 #welcome.hide{opacity:0;visibility:hidden;pointer-events:none}
+#age-gate{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 50% 30%,#302064,#090b18 72%)}
+#age-gate[hidden]{display:none}
+.age-box{width:min(440px,100%);text-align:center;padding:30px 22px;border:1px solid #a477ff55;border-radius:24px;background:linear-gradient(160deg,#1b2040,#101528);box-shadow:0 24px 80px #0008}
+.age-box h2{margin:0 0 10px;font-size:clamp(23px,6vw,32px);color:#fff}
+.age-box p{color:#c7cbea;margin:0 0 22px}
+.age-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.age-actions button{border:0;border-radius:12px;padding:13px 10px;font:700 15px Vazirmatn,Tahoma,sans-serif;color:#fff;cursor:pointer;background:linear-gradient(100deg,#9b6cff,#4e8dff)}
+.age-actions button:last-child{background:#303650}
+.age-denied{color:#ffb4b4!important;margin-top:18px!important;margin-bottom:0!important;font-weight:700}
 .welcome-box{text-align:center;padding:35px 25px;animation:welcomePop .7s ease both}
 .welcome-pad{font-size:76px;display:block;filter:drop-shadow(0 10px 24px #8e63ff88);margin-bottom:14px}
 .welcome-box h2{font-size:clamp(28px,7vw,46px);margin:0;background:linear-gradient(90deg,#fff,#c8a9ff,#73b8ff);color:transparent;background-clip:text}
@@ -61,6 +70,18 @@
 </style>
 </head>
 <body>
+<div id="age-gate" role="dialog" aria-modal="true" aria-labelledby="age-title">
+ <div class="age-box">
+  <span class="welcome-pad">🔞</span>
+  <h2 id="age-title">سن شما چقدر است؟</h2>
+  <p>برای ورود به گیم‌لند، یکی از گزینه‌ها را انتخاب کنید.</p>
+  <div class="age-actions">
+   <button id="age-14-plus" type="button">۱۴ سال یا بیشتر</button>
+   <button id="age-under-14" type="button">کمتر از ۱۴ سال</button>
+  </div>
+  <p id="age-denied" class="age-denied" hidden>متأسفیم؛ ورود به گیم‌لند برای افراد زیر ۱۴ سال مجاز نیست.</p>
+ </div>
+</div>
 <div id="welcome" role="dialog" aria-label="به گیم لند خوش آمدید"><div class="welcome-box"><span class="welcome-pad">🎮</span><h2>به گیم لند خوش آمدید</h2><p>دنیای بازی‌ها اینجاست!</p><div class="welcome-line"></div></div></div>
 <header class="top wrap"><label class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="اسم بازی مورد نظرت رو جستجو کن..." aria-label="جستجوی بازی"></label></header>
 <main class="wrap">
@@ -237,6 +258,18 @@ gamesToggle.addEventListener('click',()=>{
  allGames.dataset.view=showAll?'all':'preview';
  gamesToggle.textContent=showAll?'نمایش چهار بازی':'نمایش همه بازی‌ها';
  gamesToggle.setAttribute('aria-expanded',String(showAll));
+});
+const ageGate=document.getElementById('age-gate');
+const agePlus=document.getElementById('age-14-plus');
+const ageUnder=document.getElementById('age-under-14');
+const ageDenied=document.getElementById('age-denied');
+if(sessionStorage.getItem('gameland-age-ok')==='yes') ageGate.hidden=true;
+agePlus.addEventListener('click',()=>{
+ sessionStorage.setItem('gameland-age-ok','yes');
+ ageGate.hidden=true;
+});
+ageUnder.addEventListener('click',()=>{
+ document.body.innerHTML='<main style="min-height:100vh;display:grid;place-items:center;padding:24px;background:#090b18;color:#fff;font-family:Tahoma,sans-serif;text-align:center"><div><div style="font-size:64px">⛔</div><h2>امکان ورود وجود ندارد</h2><p>ورود به گیم‌لند برای افراد زیر ۱۴ سال مجاز نیست.</p></div></main>';
 });
 window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('welcome').classList.add('hide'),4000)});
 input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();let shown=0;cards.forEach(card=>{const match=card.dataset.name.toLowerCase().includes(q);card.style.display=match?'':'none';if(match)shown++});empty.style.display=shown?'none':'block'});
