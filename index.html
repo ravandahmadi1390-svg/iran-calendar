@@ -43,6 +43,9 @@
 .comment-body{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.9}
 .comment-empty{color:var(--muted);font-size:13px;text-align:center;padding:18px}
 
+
+#all-games[data-view="preview"] .card:nth-child(n+5){display:none}
+#games-toggle{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -58,7 +61,7 @@
 <article class="card" data-name="روبلاکس roblox"><div class="cover"><img src="https://play-lh.googleusercontent.com/QqZj22aXblAyYDxLQw-Gg0ycW0QkKhrDnwqgERZU9BMRXZnMlgXfq-94sikG5mEpt_I0lzZxcUzfLblmQgwYzUE=w512-h512" alt="تصویر رسمی Roblox"></div><div class="info"><h3>Roblox</h3><p>دنیایی از بازی‌های متنوع</p><a class="btn" href="https://farsroid.com/?s=Roblox" target="_blank" rel="noopener noreferrer">دانلود بازی</a></div></article>
 </div><div class="empty" id="empty">بازی‌ای با این نام پیدا نشد.</div></section>
 
-<section style="margin-top:42px"><div class="section-head"><h2>🎮 تمام بازی‌های گیم‌لند</h2><span class="tag">126+ بازی</span></div><div class="grid" id="all-games"><article class="card" data-name="subway surfers"><div class="cover">🚇</div><div class="info"><h3>Subway Surfers</h3><p>بازی اندروید</p><a class="btn" href="https://farsroid.com/?s=Subway%20Surfers" target="_blank" rel="noopener noreferrer">جستجو و دانلود</a></div></article>
+<section style="margin-top:42px"><div class="section-head"><h2>🎮 تمام بازی‌های گیم‌لند</h2><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="tag">126+ بازی</span><button type="button" class="btn" id="games-toggle" aria-expanded="false" style="border:0;cursor:pointer;font:inherit;padding:7px 14px">نمایش همه بازی‌ها</button></div></div><div class="grid" id="all-games" data-view="preview"><article class="card" data-name="subway surfers"><div class="cover">🚇</div><div class="info"><h3>Subway Surfers</h3><p>بازی اندروید</p><a class="btn" href="https://farsroid.com/?s=Subway%20Surfers" target="_blank" rel="noopener noreferrer">جستجو و دانلود</a></div></article>
 <article class="card" data-name="free fire"><div class="cover">🔥</div><div class="info"><h3>Free Fire</h3><p>بازی اندروید</p><a class="btn" href="https://farsroid.com/?s=Free%20Fire" target="_blank" rel="noopener noreferrer">جستجو و دانلود</a></div></article>
 <article class="card" data-name="pubg mobile"><div class="cover">🎯</div><div class="info"><h3>PUBG Mobile</h3><p>بازی اندروید</p><a class="btn" href="https://farsroid.com/?s=PUBG%20Mobile" target="_blank" rel="noopener noreferrer">جستجو و دانلود</a></div></article>
 <article class="card" data-name="call of duty mobile"><div class="cover">🪖</div><div class="info"><h3>Call of Duty Mobile</h3><p>بازی اندروید</p><a class="btn" href="https://farsroid.com/?s=Call%20of%20Duty%20Mobile" target="_blank" rel="noopener noreferrer">جستجو و دانلود</a></div></article>
@@ -201,6 +204,15 @@
 <footer class="footer wrap">گیم لند — دنیای بازی‌های اندروید 🎮</footer>
 <script>
 const input=document.getElementById('search'),cards=[...document.querySelectorAll('.card')],empty=document.getElementById('empty');
+
+const gamesToggle=document.getElementById('games-toggle');
+const allGames=document.getElementById('all-games');
+gamesToggle.addEventListener('click',()=>{
+ const showAll=allGames.dataset.view==='preview';
+ allGames.dataset.view=showAll?'all':'preview';
+ gamesToggle.textContent=showAll?'نمایش چهار بازی':'نمایش همه بازی‌ها';
+ gamesToggle.setAttribute('aria-expanded',String(showAll));
+});
 window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('welcome').classList.add('hide'),4000)});
 input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();let shown=0;cards.forEach(card=>{const match=card.dataset.name.toLowerCase().includes(q);card.style.display=match?'':'none';if(match)shown++});empty.style.display=shown?'none':'block'});
 
