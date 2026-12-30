@@ -13,10 +13,20 @@
 .hero{margin:30px 0 36px;padding:34px 28px;border:1px solid #a477ff35;border-radius:26px;background:linear-gradient(120deg,#302064aa,#152b55bb 75%),#151a33;position:relative;overflow:hidden}.hero:after{content:'🎮';position:absolute;left:5%;top:50%;transform:translateY(-50%) rotate(-14deg);font-size:100px;opacity:.16}.brand{display:flex;align-items:center;gap:15px}.brand .icon{font-size:49px;filter:drop-shadow(0 7px 15px #0005)}h1{font-size:clamp(35px,7vw,58px);margin:0;font-weight:900;letter-spacing:-2px;background:linear-gradient(90deg,#fff,#c8a9ff,#73b8ff);color:transparent;background-clip:text}.hero p{margin:8px 0 0;color:#d0d5f0;font-size:15px}
 .section-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 18px}.section-head h2{font-size:21px;margin:0}.tag{font-size:12px;color:#cbb6ff;background:#9b6cff20;border:1px solid #9b6cff45;padding:6px 12px;border-radius:30px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.card{background:linear-gradient(160deg,#1a203b,#111629);border:1px solid var(--line);border-radius:19px;overflow:hidden;transition:.2s;min-width:0}.card:hover{transform:translateY(-4px);border-color:#9b6cff88;box-shadow:0 12px 30px #0004}.cover{height:145px;display:grid;place-items:center;font-size:62px;background:linear-gradient(135deg,#2c2354,#17375a);position:relative;overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover;display:block}.cover:after{content:'ANDROID';position:absolute;bottom:10px;right:12px;font-size:10px;letter-spacing:1px;color:#ffffffa8}.card:nth-child(2) .cover{background:linear-gradient(135deg,#563021,#25244e)}.card:nth-child(3) .cover{background:linear-gradient(135deg,#164c4b,#24234e)}.card:nth-child(4) .cover{background:linear-gradient(135deg,#47315e,#243c65)}.info{padding:14px}.info h3{margin:0 0 5px;font-size:16px}.info p{margin:0 0 13px;color:var(--muted);font-size:12px}.btn{display:block;text-align:center;text-decoration:none;color:white;background:linear-gradient(100deg,var(--purple),var(--blue));padding:9px 10px;border-radius:11px;font-size:13px;font-weight:700}.empty{display:none;text-align:center;color:var(--muted);padding:30px}.footer{text-align:center;color:#8188a6;font-size:12px;padding:40px 0 25px}
+#welcome{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#38246f,#090b18 70%);transition:opacity .55s ease,visibility .55s ease}
+#welcome.hide{opacity:0;visibility:hidden;pointer-events:none}
+.welcome-box{text-align:center;padding:35px 25px;animation:welcomePop .7s ease both}
+.welcome-pad{font-size:76px;display:block;filter:drop-shadow(0 10px 24px #8e63ff88);margin-bottom:14px}
+.welcome-box h2{font-size:clamp(28px,7vw,46px);margin:0;background:linear-gradient(90deg,#fff,#c8a9ff,#73b8ff);color:transparent;background-clip:text}
+.welcome-box p{color:#c7cbea;margin:10px 0 0;font-size:15px}
+.welcome-line{width:150px;height:4px;border-radius:8px;background:#ffffff22;margin:24px auto 0;overflow:hidden}
+.welcome-line:after{content:'';display:block;height:100%;width:0;background:linear-gradient(90deg,#9b6cff,#4e8dff);animation:welcomeLoad 4s linear forwards}
+@keyframes welcomeLoad{to{width:100%}}@keyframes welcomePop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:430px){.hero{padding:26px 19px}.hero:after{font-size:75px;left:1%}.grid{gap:11px}.cover{height:120px;font-size:50px}.info{padding:11px}.info h3{font-size:14px}}
 </style>
 </head>
 <body>
+<div id="welcome" role="dialog" aria-label="به گیم لند خوش آمدید"><div class="welcome-box"><span class="welcome-pad">🎮</span><h2>به گیم لند خوش آمدید</h2><p>دنیای بازی‌ها اینجاست!</p><div class="welcome-line"></div></div></div>
 <header class="top wrap"><label class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="اسم بازی مورد نظرت رو جستجو کن..." aria-label="جستجوی بازی"></label></header>
 <main class="wrap">
 <section class="hero"><div class="brand"><span class="icon">🎮</span><h1>Game Land</h1></div><p>سرزمین بازی‌های جذاب اندروید؛ بازی بعدی‌ات رو پیدا کن!</p></section>
@@ -24,7 +34,7 @@
 <div class="grid" id="games">
 <article class="card" data-name="ماینکرافت minecraft"><div class="cover"><img src="https://play-lh.googleusercontent.com/tI4StRSPVhpGJH5R013naszLUawOjao1ya8FvyaNO7XY_cJFHFqo1EFaEJv_7zz3rRJ5lEpLiw14ZqQLCOYc=w512-h512" alt="تصویر رسمی Minecraft"></div><div class="info"><h3>Minecraft</h3><p>ساخت‌وساز و ماجراجویی</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.mojang.minecraftpe" target="_blank" rel="noopener noreferrer">مشاهده و دانلود</a></div></article>
 <article class="card" data-name="کار ایکس استریت carx street"><div class="cover"><img src="https://play-lh.googleusercontent.com/2rUXB-18jvmXnHydl2e8YCLGa6ZFjijo2mb9XNzD-Nco-2fmvEeGjOIHjzkzKwReFca43C5NOmVDo2jaJI5m1w=w512-h512" alt="تصویر رسمی CarX Street"></div><div class="info"><h3>CarX Street</h3><p>رانندگی و مسابقه خیابانی</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.carxtech.sr" target="_blank" rel="noopener noreferrer">مشاهده و دانلود</a></div></article>
-<article class="card" data-name="هیل کلایمب ریسینگ hill climb racing"><div class="cover">🏎️</div><div class="info"><h3>Hill Climb Racing</h3><p>ماشین‌سواری سرگرم‌کننده؛ قابل بازی آفلاین</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.fingersoft.hillclimb" target="_blank" rel="noopener noreferrer">مشاهده و دانلود</a></div></article>
+<article class="card" data-name="هیل کلایمب ریسینگ hill climb racing"><div class="cover"><img src="https://play-lh.googleusercontent.com/7YJtBKClRTrPRIO-vm-_GoqAEwob4kQ-wJd0qmUMLdbor5Jxj-IKpsXOj6MQejf2XYN9YE0q6IUgYnu-fcAGIg=w512-h512" alt="تصویر رسمی Hill Climb Racing"></div><div class="info"><h3>Hill Climb Racing</h3><p>ماشین‌سواری سرگرم‌کننده؛ قابل بازی آفلاین</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.fingersoft.hillclimb" target="_blank" rel="noopener noreferrer">مشاهده و دانلود</a></div></article>
 <article class="card" data-name="روبلاکس roblox"><div class="cover"><img src="https://play-lh.googleusercontent.com/QqZj22aXblAyYDxLQw-Gg0ycW0QkKhrDnwqgERZU9BMRXZnMlgXfq-94sikG5mEpt_I0lzZxcUzfLblmQgwYzUE=w512-h512" alt="تصویر رسمی Roblox"></div><div class="info"><h3>Roblox</h3><p>دنیایی از بازی‌های متنوع</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.roblox.client" target="_blank" rel="noopener noreferrer">مشاهده و دانلود</a></div></article>
 </div><div class="empty" id="empty">بازی‌ای با این نام پیدا نشد.</div></section>
 
@@ -158,6 +168,7 @@
 <footer class="footer wrap">گیم لند — دنیای بازی‌های اندروید 🎮</footer>
 <script>
 const input=document.getElementById('search'),cards=[...document.querySelectorAll('.card')],empty=document.getElementById('empty');
+window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('welcome').classList.add('hide'),4000)});
 input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();let shown=0;cards.forEach(card=>{const match=card.dataset.name.toLowerCase().includes(q);card.style.display=match?'':'none';if(match)shown++});empty.style.display=shown?'none':'block'});
 
 </script>
