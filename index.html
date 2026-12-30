@@ -51,7 +51,7 @@
 .admin-actions{display:flex;gap:9px;flex-wrap:wrap}
 .admin-actions button{border:0;cursor:pointer;font:inherit}
 .admin-status{font-size:12px;color:#cbb6ff;min-height:20px}
-.support-badge{display:inline-flex;align-items:center;gap:4px;margin-right:7px;padding:3px 8px;border-radius:20px;background:#9b6cff24;border:1px solid #9b6cff77;color:#d8c5ff;font-size:11px;font-weight:800}
+.support-badge{display:inline-flex;align-items:center;gap:4px;margin-right:7px;padding:3px 8px;border-radius:20px;background:#16a34a20;border:1px solid #22c55e88;color:#4ade80;font-size:11px;font-weight:800}
 
 
 
@@ -313,7 +313,7 @@ async function loadComments(){
     const meta=document.createElement('div'); meta.className='comment-meta';
     const name=document.createElement('strong'); name.textContent=escapeText(item.display_name);
     if(item.author_role==='support'){
-      const badge=document.createElement('span'); badge.className='support-badge'; badge.textContent='🛡️ پشتیبانی';
+      const badge=document.createElement('span'); badge.className='support-badge'; badge.textContent='✓ پشتیبانی';
       name.append(badge);
     }
     const date=document.createElement('time'); date.textContent=dateText(item.created_at);
