@@ -335,7 +335,8 @@ async function refreshAdminState(){
   const {data:{user}}=await supabase.auth.getUser();
   const isAdmin=!!user && user.email?.toLowerCase()===adminEmail.toLowerCase() && user.app_metadata?.role==='admin';
   adminLogout.hidden=!isAdmin;
-  adminOpen.textContent=isAdmin?'🛡️ حساب پشتیبانی فعال است':'🔐 ورود پشتیبانی';
+  adminOpen.hidden=!isAdmin;
+  adminOpen.textContent='🛡️ حساب پشتیبانی فعال است';
   if(isAdmin) adminStatus.textContent='با حساب مدیر وارد شدی؛ دیدگاه‌هایت با نشان پشتیبانی نمایش داده می‌شوند.';
 }
 document.getElementById('admin-login').addEventListener('click',async()=>{
