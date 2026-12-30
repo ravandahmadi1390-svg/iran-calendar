@@ -41,7 +41,18 @@
 .comment-item{background:#ffffff08;border:1px solid #ffffff12;border-radius:14px;padding:13px}
 .comment-meta{display:flex;justify-content:space-between;gap:10px;color:#c5b2ff;font-size:12px;margin-bottom:7px}
 .comment-body{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.9}
+
 .comment-empty{color:var(--muted);font-size:13px;text-align:center;padding:18px}
+.admin-access{margin:0 0 18px}
+.admin-open{background:#252b49;border:1px solid #9b6cff66;color:#e7ddff;border-radius:10px;padding:9px 14px;font:inherit;cursor:pointer}
+.admin-panel{display:grid;gap:10px;margin-top:12px;padding:15px;background:#0b1022;border:1px solid #9b6cff55;border-radius:14px}
+.admin-panel[hidden]{display:none}
+.admin-panel input{width:100%;background:#171b30;color:white;border:1px solid #ffffff25;border-radius:10px;padding:11px;font:inherit}
+.admin-actions{display:flex;gap:9px;flex-wrap:wrap}
+.admin-actions button{border:0;cursor:pointer;font:inherit}
+.admin-status{font-size:12px;color:#cbb6ff;min-height:20px}
+.support-badge{display:inline-flex;align-items:center;gap:4px;margin-right:7px;padding:3px 8px;border-radius:20px;background:#9b6cff24;border:1px solid #9b6cff77;color:#d8c5ff;font-size:11px;font-weight:800}
+
 
 
 #all-games[data-view="preview"] .card:nth-child(n+5){display:none}
@@ -192,6 +203,20 @@
 <section class="comments-section" id="comments">
   <div class="section-head"><h2>💬 نظرات کاربران</h2><span class="tag" id="comment-count">در حال بارگذاری…</span></div>
   <p class="comments-note">نظرت رو درباره گیم‌لند بنویس. برای حفظ حریم خصوصی، از نام مستعار استفاده کن و اطلاعات شخصی‌ات رو ننویس.</p>
+  <div class="admin-access">
+    <button type="button" class="admin-open" id="admin-open">🔐 ورود پشتیبانی</button>
+    <div class="admin-panel" id="admin-panel" hidden>
+      <strong>ورود مدیر گیم‌لند</strong>
+      <input id="admin-email" type="email" value="Ravand.ahmadi1390@gmail.com" readonly aria-label="ایمیل مدیر">
+      <input id="admin-password" type="password" minlength="8" autocomplete="current-password" placeholder="رمز عبور حساب" required>
+      <div class="admin-actions">
+        <button type="button" class="btn" id="admin-login">ورود</button>
+        <button type="button" class="btn" id="admin-signup">ساخت حساب مدیر</button>
+        <button type="button" class="admin-open" id="admin-logout" hidden>خروج</button>
+      </div>
+      <div class="admin-status" id="admin-status" role="status" aria-live="polite"></div>
+    </div>
+  </div>
   <form class="comment-form" id="comment-form">
     <input id="comment-name" maxlength="30" minlength="1" placeholder="نام مستعار" autocomplete="nickname" required>
     <textarea id="comment-text" maxlength="500" minlength="1" placeholder="دیدگاهت رو بنویس…" required></textarea>
@@ -269,7 +294,7 @@ const escapeText = value => String(value ?? '');
 const dateText = value => new Date(value).toLocaleString('fa-IR', {dateStyle:'medium', timeStyle:'short'});
 async function loadComments(){
   const {data,error} = await supabase.from('comments')
-    .select('id,display_name,body,created_at')
+    .select('id,display_name,body,created_at,author_role')
     .order('created_at',{ascending:false}).limit(50);
   if(error){
     list.replaceChildren();
@@ -288,12 +313,63 @@ async function loadComments(){
     const card=document.createElement('article'); card.className='comment-item';
     const meta=document.createElement('div'); meta.className='comment-meta';
     const name=document.createElement('strong'); name.textContent=escapeText(item.display_name);
+    if(item.author_role==='support'){
+      const badge=document.createElement('span'); badge.className='support-badge'; badge.textContent='🛡️ پشتیبانی';
+      name.append(badge);
+    }
     const date=document.createElement('time'); date.textContent=dateText(item.created_at);
     meta.append(name,date);
     const body=document.createElement('div'); body.className='comment-body'; body.textContent=escapeText(item.body);
     card.append(meta,body); list.append(card);
   }
 }
+
+const adminEmail='Ravand.ahmadi1390@gmail.com';
+const adminOpen=document.getElementById('admin-open');
+const adminPanel=document.getElementById('admin-panel');
+const adminPassword=document.getElementById('admin-password');
+const adminStatus=document.getElementById('admin-status');
+const adminLogout=document.getElementById('admin-logout');
+adminOpen.addEventListener('click',()=>{adminPanel.hidden=!adminPanel.hidden;});
+async function refreshAdminState(){
+  const {data:{user}}=await supabase.auth.getUser();
+  const isAdmin=!!user && user.email?.toLowerCase()===adminEmail.toLowerCase() && user.app_metadata?.role==='admin';
+  adminLogout.hidden=!isAdmin;
+  adminOpen.textContent=isAdmin?'🛡️ حساب پشتیبانی فعال است':'🔐 ورود پشتیبانی';
+  if(isAdmin) adminStatus.textContent='با حساب مدیر وارد شدی؛ دیدگاه‌هایت با نشان پشتیبانی نمایش داده می‌شوند.';
+}
+document.getElementById('admin-login').addEventListener('click',async()=>{
+  const password=adminPassword.value;
+  if(!password){adminStatus.textContent='رمز عبور را وارد کن.';return;}
+  adminStatus.textContent='در حال ورود…';
+  const {error}=await supabase.auth.signInWithPassword({email:adminEmail,password});
+  if(error){adminStatus.textContent='ورود انجام نشد؛ ایمیل و رمز را بررسی کن.';return;}
+  adminPassword.value='';
+  adminStatus.textContent='ورود موفق بود.';
+  await refreshAdminState();
+});
+document.getElementById('admin-signup').addEventListener('click',async()=>{
+  const password=adminPassword.value;
+  if(password.length<8){adminStatus.textContent='رمز عبور باید حداقل ۸ نویسه داشته باشد.';return;}
+  adminStatus.textContent='در حال ساخت حساب…';
+  const {data,error}=await supabase.auth.signUp({email:adminEmail,password});
+  if(error){adminStatus.textContent='ساخت حساب انجام نشد. اگر قبلاً حساب ساخته‌ای، از دکمه ورود استفاده کن.';return;}
+  adminPassword.value='';
+  if(data.session){
+    adminStatus.textContent='حساب ساخته شد و وارد شدی.';
+    await refreshAdminState();
+  }else{
+    adminStatus.textContent='حساب ساخته شد. ایمیل تأیید را باز کن و بعد از تأیید، از همین‌جا وارد شو.';
+  }
+});
+adminLogout.addEventListener('click',async()=>{
+  await supabase.auth.signOut();
+  adminStatus.textContent='از حساب خارج شدی.';
+  await refreshAdminState();
+});
+supabase.auth.onAuthStateChange(()=>{setTimeout(refreshAdminState,0);});
+refreshAdminState();
+
 form.addEventListener('submit',async event=>{
   event.preventDefault();
   const display_name=document.getElementById('comment-name').value.trim();
