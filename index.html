@@ -1,304 +1,37 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta name="google-site-verification" content="0RSvS-OW-NJko-kY9DDkZoAZtTTA_g72LFUY2vIt7hA" />
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101827">
-<title>تقویم ایران | ۱۴۰۵</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b18">
+<title>گیم لند | دنیای بازی‌های اندروید</title>
 <style>
-:root{--bg:#0b1220;--panel:#131e30;--panel2:#1a2940;--text:#f4f7fb;--muted:#9aabc2;--red:#ff626d;--green:#42c98a;--line:#263750;--gold:#f2c879}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#1d3553 0,transparent 35%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
-.wrap{max-width:1100px;margin:auto;padding:22px 16px 40px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{font-size:24px;font-weight:800}.brand span{color:var(--gold)}.sub{color:var(--muted);font-size:13px;margin-top:6px}
-.todaybox{background:linear-gradient(135deg,#203b5a,#17283d);border:1px solid #34516e;border-radius:18px;padding:15px 20px;min-width:220px}
-.todaybox small{color:#c1d1e4}.todaybox strong{display:block;font-size:20px;margin-top:5px}
-.controls{display:flex;align-items:center;justify-content:center;gap:12px;margin:24px 0 16px}
-button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;padding:10px 15px;font:inherit;cursor:pointer}
-button:hover{border-color:var(--gold)}.monthtitle{font-size:21px;font-weight:bold;min-width:145px;text-align:center}
-.legend{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:12px 0 20px}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:5px;vertical-align:middle}.red{background:var(--red)}.green{background:var(--green)}.white{background:#e8eef6}
-.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
-.week{color:var(--muted);text-align:center;font-size:12px;padding:8px 0}
-.day{min-height:82px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:9px 7px;text-align:right;position:relative;cursor:pointer;transition:.15s}
-.day:hover{transform:translateY(-2px);border-color:#6885a8}.day{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}.day .num{font-size:19px;font-weight:bold;line-height:1.2}.day .greg{display:block;color:var(--muted);font-size:10px;margin:0;line-height:1.3}.day .mark{position:static;display:block;max-width:100%;font-size:9px;line-height:1.4;white-space:normal;overflow-wrap:anywhere;color:inherit;opacity:.9}.day.birthday{background:linear-gradient(145deg,#59451b,#302716);border:2px solid #f4d36e;color:#ffe69a;box-shadow:0 0 14px #d5a83b55}.day.birthday .greg{color:#f4dca3}.day.birthday .mark{font-weight:bold;color:#ffe69a}
-.day.friday,.day.holiday{color:var(--red);background:#351d2b;border-color:#71313f}.day.important{color:var(--green);background:#15352e;border-color:#27634f}
-.day.today{outline:2px solid var(--gold);outline-offset:1px}.day .mark{position:static;left:auto;top:auto;font-size:9px;display:block;max-width:100%;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
-.empty{min-height:82px}
-.details{margin-top:20px;background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px}
-.details h3{margin:0 0 10px;font-size:17px}.details p{margin:6px 0;color:#d9e3ef;line-height:1.9}.muted{color:var(--muted)!important}
-.badge{display:inline-block;border-radius:20px;padding:4px 9px;font-size:11px;margin:0 0 8px 5px;background:#24364e;color:#dbe8f6}.badge.redb{background:#542633;color:#ffb6bc}.badge.greenb{background:#174a39;color:#9cf0c7}
-.note{font-size:11px;color:var(--muted);line-height:1.8;margin-top:16px}
-@media(max-width:600px){.wrap{padding:16px 10px}.brand{font-size:20px}.day{min-height:66px;padding:7px 5px;border-radius:9px}.day .num{font-size:16px}.day .greg{font-size:9px}.day .mark{font-size:8px}.empty{min-height:66px}.grid{gap:4px}.week{font-size:10px}.monthtitle{font-size:18px}}
-.welcome-screen{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#294b70,#0b1220 68%);transition:opacity .45s,visibility .45s}
-.welcome-screen.hide{opacity:0;visibility:hidden}.welcome-card{text-align:center;padding:32px 24px;border:1px solid #45617e;background:#14243a;border-radius:24px;box-shadow:0 20px 70px #0008;max-width:90%;width:420px}
-.welcome-card .spark{font-size:38px}.welcome-card h1{margin:12px 0;color:var(--gold)}.welcome-card p{color:#c3d1e2;margin:0}
-.announcement{margin:20px 0 16px;padding:17px 18px;border:1px solid #49617e;border-radius:16px;background:linear-gradient(110deg,#1b3551,#18283d);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.announcement strong{color:var(--gold);display:block;margin-bottom:5px}.announcement p{margin:0;color:#e3edf8;line-height:1.8}.announcement button{font-size:12px;padding:7px 10px}
-.vip-card{margin:16px 0 22px;padding:18px;border:1px solid #80683d;border-radius:17px;background:linear-gradient(120deg,#302b24,#1b2635)}
-.vip-card{background:linear-gradient(125deg,#4a3615,#252039 58%,#152b40);border:1px solid #d5ad58;box-shadow:0 10px 28px #0003}.vip-card h2{margin:0 0 8px;color:#ffe09a;font-size:19px}.vip-card p{margin:5px 0;color:#e6dfd1;line-height:1.8}.vip-tag{display:inline-block;background:#5b4828;color:#ffe1a0;border-radius:20px;padding:4px 10px;font-size:11px;margin-bottom:8px}
-@media(max-width:600px){.announcement{padding:14px}.vip-card{padding:15px}}
-.vip-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
-.vip-actions button{background:linear-gradient(120deg,#80602c,#4e3b24);border-color:#b18a4d;color:#fff4d8}
-.vip-panel{display:none;margin:14px 0 22px;padding:17px;border:1px solid #80683d;border-radius:17px;background:var(--panel)}
-.vip-panel.show{display:block}.vip-panel{background:linear-gradient(145deg,#191f32,#282039);border-color:#b38b4c;box-shadow:0 12px 30px #0003}.vip-panel h3{margin:0 0 12px;color:var(--gold)}
-.vip-panel label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}
-.vip-panel input,.vip-panel select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);font:inherit}
-.vip-panel .formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.vip-panel .countdown{padding:12px;margin-top:12px;border-radius:12px;background:var(--panel2);line-height:1.9}
-.vip-small{font-size:11px;color:var(--muted);line-height:1.8}.ad-slot strong{color:var(--gold)}.ad-slot p{font-size:13px;color:var(--muted);margin:7px 0 12px}.ad-slot button{background:linear-gradient(120deg,#80602c,#4e3b24);border-color:#b18a4d}
-@media(max-width:600px){.vip-panel .formrow{grid-template-columns:1fr}}
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#090b18;--panel:#12162a;--panel2:#191f39;--text:#f7f7ff;--muted:#a6acc7;--purple:#9b6cff;--blue:#4e8dff;--line:#ffffff13}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#30205b55,transparent 36%),radial-gradient(ellipse at 5% 30%,#123b7350,transparent 32%),var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh}
+.wrap{width:min(1120px,92%);margin:auto}.top{padding:24px 0 12px}.searchbox{display:flex;align-items:center;gap:12px;background:#171b30;border:1px solid var(--line);border-radius:16px;padding:0 17px;box-shadow:0 10px 35px #0003}.searchbox span{font-size:21px;color:#a9b5e9}.searchbox input{width:100%;border:0;outline:0;background:transparent;color:white;font:inherit;padding:15px 0}.searchbox input::placeholder{color:#858ba8}
+.hero{margin:30px 0 36px;padding:34px 28px;border:1px solid #a477ff35;border-radius:26px;background:linear-gradient(120deg,#302064aa,#152b55bb 75%),#151a33;position:relative;overflow:hidden}.hero:after{content:'🎮';position:absolute;left:5%;top:50%;transform:translateY(-50%) rotate(-14deg);font-size:100px;opacity:.16}.brand{display:flex;align-items:center;gap:15px}.brand .icon{font-size:49px;filter:drop-shadow(0 7px 15px #0005)}h1{font-size:clamp(35px,7vw,58px);margin:0;font-weight:900;letter-spacing:-2px;background:linear-gradient(90deg,#fff,#c8a9ff,#73b8ff);color:transparent;background-clip:text}.hero p{margin:8px 0 0;color:#d0d5f0;font-size:15px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 18px}.section-head h2{font-size:21px;margin:0}.tag{font-size:12px;color:#cbb6ff;background:#9b6cff20;border:1px solid #9b6cff45;padding:6px 12px;border-radius:30px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.card{background:linear-gradient(160deg,#1a203b,#111629);border:1px solid var(--line);border-radius:19px;overflow:hidden;transition:.2s;min-width:0}.card:hover{transform:translateY(-4px);border-color:#9b6cff88;box-shadow:0 12px 30px #0004}.cover{height:145px;display:grid;place-items:center;font-size:62px;background:linear-gradient(135deg,#2c2354,#17375a);position:relative}.cover:after{content:'ANDROID';position:absolute;bottom:10px;right:12px;font-size:10px;letter-spacing:1px;color:#ffffffa8}.card:nth-child(2) .cover{background:linear-gradient(135deg,#563021,#25244e)}.card:nth-child(3) .cover{background:linear-gradient(135deg,#164c4b,#24234e)}.card:nth-child(4) .cover{background:linear-gradient(135deg,#47315e,#243c65)}.info{padding:14px}.info h3{margin:0 0 5px;font-size:16px}.info p{margin:0 0 13px;color:var(--muted);font-size:12px}.btn{display:block;text-align:center;text-decoration:none;color:white;background:linear-gradient(100deg,var(--purple),var(--blue));padding:9px 10px;border-radius:11px;font-size:13px;font-weight:700}.empty{display:none;text-align:center;color:var(--muted);padding:30px}.footer{text-align:center;color:#8188a6;font-size:12px;padding:40px 0 25px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:430px){.hero{padding:26px 19px}.hero:after{font-size:75px;left:1%}.grid{gap:11px}.cover{height:120px;font-size:50px}.info{padding:11px}.info h3{font-size:14px}}
 </style>
 </head>
 <body>
-<div class="welcome-screen" id="welcomeScreen"><div class="welcome-card"><div class="spark">🌟</div><h1>به تقویم ایران خوش آمدید</h1><p>همراه روزها و جشن‌های زیبای ایرانی</p></div></div>
-<div class="wrap">
-  <header class="top">
-    <div><div class="brand">تقویم <span>ایران</span></div><div class="sub">شمسی • مناسبت‌ها • تعطیلات رسمی</div></div>
-    <div class="todaybox"><small>امروز به وقت ایران</small><strong id="todayText">در حال بارگذاری…</strong><small id="todayOccasion"></small></div>
-  </header>
-  <section class="announcement">
-    <div><strong>📢 پیام روز</strong><p id="announcementText">به تقویم ایران خوش آمدید؛ روزهای مهم را از دست ندهید.</p></div>
-    <button id="editAnnouncement" type="button">ویرایش پیام</button>
-  </section>
-  <section class="vip-card">
-    <span class="vip-tag">عضویت ویژه</span><h2>⭐ تقویم ایران VIP</h2>
-    <p>۱۰۰ عضو اول رایگان خواهند بود.</p>
-    <p>با VIP می‌توانی رنگ تقویم را عوض کنی، تولد ثبت کنی و شمارش معکوس جشن‌ها را ببینی.</p>
-    <p class="vip-small">فعلاً پرداخت فعال نیست؛ این دکمه نسخه آزمایشی VIP را روی همین دستگاه فعال می‌کند.</p>
-    <div class="vip-actions"><button id="activateVip" type="button">فعال‌سازی VIP آزمایشی</button><button id="toggleVip" type="button" aria-expanded="false">نمایش امکانات VIP</button></div>
-  </section>
-  <section class="vip-panel" id="vipPanel">
-    <h3>✨ امکانات VIP</h3>
-    <label for="themeSelect">رنگ‌بندی تقویم</label>
-    <select id="themeSelect"><option value="blue">آبی شبانه</option><option value="purple">بنفش</option><option value="green">سبز زمردی</option><option value="rose">صورتی</option><option value="gold">طلایی</option></select>
-    <div class="formrow">
-      <div><label>تاریخ تولدت (شمسی)</label><div class="formrow">
-        <input id="birthdayYear" type="number" inputmode="numeric" min="1200" max="1600" placeholder="سال">
-        <input id="birthdayMonth" type="number" inputmode="numeric" min="1" max="12" placeholder="ماه">
-        <input id="birthdayDay" type="number" inputmode="numeric" min="1" max="31" placeholder="روز">
-      </div></div>
-      <div><label for="birthdayName">نام (اختیاری)</label><input id="birthdayName" type="text" maxlength="30" placeholder="مثلاً روند"></div>
-    </div>
-    <button id="saveBirthday" type="button" style="margin-top:10px">ذخیره تولد</button>
-    <div class="countdown" id="birthdayCountdown">تاریخ تولدت را ثبت کن تا شمارش معکوس نمایش داده شود.</div>
-    <h3 style="margin-top:20px">🎉 شمارش معکوس جشن‌ها</h3>
-    <p class="vip-small">می‌توانی نوروز یا هر جشن دلخواهی را اضافه کنی. اطلاعات فعلاً فقط روی همین دستگاه ذخیره می‌شود.</p>
-    <label for="eventName">نام جشن</label><input id="eventName" type="text" maxlength="40" placeholder="مثلاً نوروز">
-    <label for="eventDate">تاریخ جشن</label><input id="eventDate" type="text" inputmode="numeric" placeholder="مثلاً ۱۴۰۶/۰۱/۰۱">
-    <button id="addEvent" type="button" style="margin-top:10px">افزودن شمارش معکوس</button>
-    <div id="eventCountdowns"></div>
-  </section>
-  <div class="controls">
-    <button id="prev" aria-label="ماه قبل">ماه قبل ←</button>
-    <div class="monthtitle" id="monthTitle"></div>
-    <button id="next" aria-label="ماه بعد">→ ماه بعد</button>
-  </div>
-  <div class="legend">
-    <span><i class="dot red"></i>جمعه و تعطیل رسمی</span>
-    <span><i class="dot green"></i>مناسبت مهم، غیرتعطیل</span>
-    <span><i class="dot white"></i>روز عادی</span>
-    <span>✦ امروز</span>
-  </div>
-  <div class="grid" id="calendar"></div>
-  <section class="details" id="details"><h3>جزئیات روز</h3><p class="muted">برای دیدن مناسبت‌ها روی یکی از روزها بزن.</p></section>
-  <p class="note">این نسخه شامل تقویم سال ۱۴۰۵ و مناسبت‌های منتخب است. تاریخ مناسبت‌های قمری ممکن است با اعلام رسمی رؤیت هلال تغییر کند. جمعه‌ها قرمز هستند؛ تعطیلات رسمی نیز قرمز و مناسبت‌های غیرتعطیل سبز نمایش داده می‌شوند.</p>
-</div>
+<header class="top wrap"><label class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="اسم بازی مورد نظرت رو جستجو کن..." aria-label="جستجوی بازی"></label></header>
+<main class="wrap">
+<section class="hero"><div class="brand"><span class="icon">🎮</span><h1>Game Land</h1></div><p>سرزمین بازی‌های جذاب اندروید؛ بازی بعدی‌ات رو پیدا کن!</p></section>
+<section><div class="section-head"><h2>🔥 بازی‌های معروف این هفته</h2><span class="tag">ویژه اندروید</span></div>
+<div class="grid" id="games">
+<article class="card" data-name="ماینکرافت minecraft"><div class="cover">⛏️</div><div class="info"><h3>Minecraft</h3><p>ساخت‌وساز و ماجراجویی</p><a class="btn" href="#minecraft">مشاهده و دانلود</a></div></article>
+<article class="card" data-name="کار ایکس استریت carx street"><div class="cover">🏎️</div><div class="info"><h3>CarX Street</h3><p>رانندگی و مسابقه خیابانی</p><a class="btn" href="#carx-street">مشاهده و دانلود</a></div></article>
+<article class="card" data-name="کالاف دیوتی موبایل call of duty mobile"><div class="cover">🎯</div><div class="info"><h3>Call of Duty: Mobile</h3><p>اکشن و رقابت آنلاین</p><a class="btn" href="#cod-mobile">مشاهده و دانلود</a></div></article>
+<article class="card" data-name="روبلاکس roblox"><div class="cover">🧩</div><div class="info"><h3>Roblox</h3><p>دنیایی از بازی‌های متنوع</p><a class="btn" href="#roblox">مشاهده و دانلود</a></div></article>
+</div><div class="empty" id="empty">بازی‌ای با این نام پیدا نشد.</div></section>
+</main>
+<footer class="footer wrap">گیم لند — دنیای بازی‌های اندروید 🎮</footer>
 <script>
-const monthNames=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
-const weekNames=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
-const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
-const fmt=new Intl.DateTimeFormat('en-u-ca-persian-nu-latn',{timeZone:'Asia/Tehran',year:'numeric',month:'numeric',day:'numeric'});
-function pparts(date){let o={};for(const x of fmt.formatToParts(date))if(x.type!=='literal')o[x.type]=+x.value;return o}
-function utcDate(y,m,d){return new Date(Date.UTC(y,m-1,d,12))}
-const holidays={
-'1-1':'آغاز نوروز و عید سعید فطر','1-2':'عید نوروز و تعطیل عید فطر','1-3':'عید نوروز','1-4':'عید نوروز',
-'1-12':'روز جمهوری اسلامی ایران','1-13':'روز طبیعت','1-25':'شهادت امام جعفر صادق (ع)',
-'3-6':'عید سعید قربان','3-14':'رحلت امام خمینی (ره) و عید سعید غدیر خم','3-15':'قیام ۱۵ خرداد',
-'4-3':'تاسوعای حسینی','4-4':'عاشورای حسینی','5-13':'اربعین حسینی','5-21':'رحلت پیامبر (ص) و شهادت امام حسن مجتبی (ع)',
-'5-22':'شهادت امام رضا (ع)','5-30':'شهادت امام حسن عسکری (ع)','6-8':'میلاد پیامبر (ص) و امام جعفر صادق (ع)',
-'8-22':'شهادت حضرت فاطمه زهرا (س)','10-2':'ولادت امام علی (ع) و روز پدر','10-16':'مبعث پیامبر اکرم (ص)',
-'11-4':'ولادت حضرت قائم (عج) و نیمه شعبان','11-22':'پیروزی انقلاب اسلامی ایران',
-'12-9':'شهادت امام علی (ع)','12-19':'عید سعید فطر','12-20':'تعطیل به مناسبت عید سعید فطر'
-};
-const important={
-'1-30':'ولادت حضرت معصومه (س) و روز دختر',
-'2-1':'روز بزرگداشت سعدی','2-10':'روز ملی خلیج فارس','2-12':'روز معلم','2-25':'روز پاسداشت زبان فارسی و بزرگداشت فردوسی',
-'2-28':'روز ازدواج','3-1':'روز بهره‌وری و بزرگداشت ملاصدرا','3-3':'روز مقاومت، ایثار و پیروزی؛ سالروز آزادسازی خرمشهر',
-'4-1':'روز اصناف','4-7':'روز قلم','4-14':'روز قلم (در برخی تقویم‌ها)',
-'5-1':'روز بزرگداشت ابوعلی سینا و روز پزشک','6-1':'روز شعر و ادب فارسی','6-27':'روز جهانی گردشگری',
-'7-13':'روز نیروی انتظامی','7-20':'روز بزرگداشت حافظ','8-13':'روز دانش‌آموز','9-16':'روز دانشجو',
-'9-30':'شب یلدا','10-1':'روز میلاد خورشید و جشن خرم‌روز','10-5':'روز ایمنی در برابر زلزله',
-'11-15':'جشن سپندارمذگان','12-5':'روز بزرگداشت خواجه نصیرالدین طوسی و روز مهندس','12-29':'روز ملی شدن صنعت نفت ایران'
-};
-let allDays=[],todayParts,viewMonth=0;
-function buildYear(){
- const start=Date.UTC(2026,2,20,12), end=Date.UTC(2027,2,22,12);
- for(let t=start;t<end;t+=86400000){const dt=new Date(t),p=pparts(dt);if(p.year===1405)allDays.push({date:dt,m:p.month-1,d:p.day,weekday:(dt.getUTCDay()+1)%7})}
-}
-function key(x){return (x.m+1)+'-'+x.d}
-function eventText(x){return holidays[key(x)]||important[key(x)]||''}
-function shortLabel(text){
- if(text.includes('روز دختر')) return 'دختر';
- if(text.includes('شب یلدا')) return 'یلدا';
- if(text.includes('روز پدر')) return 'پدر';
- if(text.includes('روز مادر')) return 'مادر';
- if(text.includes('روز معلم')) return 'معلم';
- if(text.includes('روز دانش‌آموز')) return 'دانش‌آموز';
- if(text.includes('روز دانشجو')) return 'دانشجو';
- if(text.includes('روز پزشک')) return 'پزشک';
- if(text.includes('روز مهندس')) return 'مهندس';
- return text.replace(/^روز\\s*/, '').split(' و ')[0].slice(0,12);
-}
-function render(){
- const monthDays=allDays.filter(x=>x.m===viewMonth);
- document.getElementById('monthTitle').textContent=monthNames[viewMonth]+' ۱۴۰۵';
- const cal=document.getElementById('calendar');cal.innerHTML='';
- weekNames.forEach(w=>{let e=document.createElement('div');e.className='week';e.textContent=w;cal.appendChild(e)});
- const offset=monthDays[0].weekday;
- for(let i=0;i<offset;i++){let e=document.createElement('div');e.className='empty';cal.appendChild(e)}
- monthDays.forEach(x=>{
-  const k=key(x),holiday=holidays[k],importantDay=important[k];
-  const pToday=todayParts&&todayParts.year===1405&&todayParts.month===x.m+1&&todayParts.day===x.d;
-  let birthday=false;
-  try{
-   const saved=JSON.parse(localStorage.getItem('iranCalendarBirthday')||'null');
-   if(saved&&typeof saved.date==='string'){
-    const parts=saved.date.split('/').map(Number);
-    birthday=parts.length===3&&parts[1]===x.m+1&&parts[2]===x.d;
-   }
-  }catch(_){}
-  const e=document.createElement('button');
-  e.className='day'+(x.weekday===6?' friday':'')+(holiday?' holiday':'')+(!holiday&&importantDay?' important':'')+(pToday?' today':'')+(birthday?' birthday':'');
-  const g=x.date.toLocaleDateString('fa-IR',{day:'numeric',month:'numeric',timeZone:'Asia/Tehran'});
-  e.innerHTML='<span class="num">'+fa(x.d)+'</span><span class="greg">'+g+'</span>'+(birthday?'<span class="mark">🎂 تولد</span>':holiday?'<span class="mark">تعطیل</span>':importantDay?'<span class="mark">'+shortLabel(importantDay)+'</span>':'');
-  e.onclick=()=>showDetails(x);cal.appendChild(e);
- });
-}
-function showDetails(x){
- const holiday=holidays[key(x)],imp=important[key(x)];
- const dt=x.date.toLocaleDateString('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric',timeZone:'Asia/Tehran'});
- document.getElementById('details').innerHTML='<h3>'+dt+'</h3>'+
- (holiday?'<span class="badge redb">تعطیل رسمی</span>':x.weekday===6?'<span class="badge redb">جمعه</span>':'')+
- (imp?'<span class="badge greenb">مناسبت مهم</span>':'')+
- (holiday?'<p>'+holiday+'</p>':'')+(imp?'<p>'+imp+'</p>':'')+
- (!holiday&&!imp&&x.weekday!==6?'<p class="muted">برای این روز مناسبتی در فهرست منتخب ثبت نشده است.</p>':'');
-}
-function updateToday(){
- const now=new Date(),tehran=new Date(now.toLocaleString('en-US',{timeZone:'Asia/Tehran'}));todayParts=pparts(now);
- document.getElementById('todayText').textContent=now.toLocaleDateString('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric',timeZone:'Asia/Tehran'});
- if(todayParts.year===1405){let obj={m:todayParts.month-1,d:todayParts.day};document.getElementById('todayOccasion').textContent=eventText(obj)||' ';viewMonth=todayParts.month-1}
- else{document.getElementById('todayOccasion').textContent='سال جاری خارج از نسخه ۱۴۰۵ است'}
-}
-document.getElementById('prev').onclick=()=>{viewMonth=(viewMonth+11)%12;render()};
-document.getElementById('next').onclick=()=>{viewMonth=(viewMonth+1)%12;render()};
-const welcome=document.getElementById('welcomeScreen');
-setTimeout(()=>welcome.classList.add('hide'),3000);
-
-const vipPanel=document.getElementById('vipPanel');
-const themes={
- blue:['#0b1220','#131e30','#1a2940','#f2c879'],
- purple:['#160f24','#241936','#35234a','#d7a8ff'],
- green:['#0b1c19','#132c25','#1d4035','#8ee5b7'],
- rose:['#24131b','#38202c','#512b3c','#ffacc8'],
- gold:['#211a0d','#332813','#4a391b','#f4d58a']
-};
-function applyTheme(name){
- const t=themes[name]||themes.blue,root=document.documentElement;
- root.style.setProperty('--bg',t[0]);root.style.setProperty('--panel',t[1]);root.style.setProperty('--panel2',t[2]);root.style.setProperty('--gold',t[3]);
- document.body.style.background='radial-gradient(circle at 15% 0%, '+t[2]+' 0,transparent 35%),'+t[0];
-}
-function isVip(){return localStorage.getItem('iranCalendarVipDemo')==='yes'}
-function showVip(){
- vipPanel.classList.add('show');
- document.getElementById('activateVip').textContent='VIP آزمایشی فعال است ✓';
- document.getElementById('activateVip').disabled=true;
- document.getElementById('themeSelect').value=localStorage.getItem('iranCalendarTheme')||'blue';
- applyTheme(document.getElementById('themeSelect').value);
- const saved=JSON.parse(localStorage.getItem('iranCalendarBirthday')||'null');
- if(saved){const p=saved.date.split('/');document.getElementById('birthdayYear').value=p[0];document.getElementById('birthdayMonth').value=p[1];document.getElementById('birthdayDay').value=p[2];document.getElementById('birthdayName').value=saved.name||'';updateBirthdayCountdown(saved.date,saved.name)}
- renderEvents();
-}
-document.getElementById('toggleVip').onclick=()=>{const open=vipPanel.classList.toggle('show');document.getElementById('toggleVip').textContent=open?'مخفی کردن امکانات VIP':'نمایش امکانات VIP';document.getElementById('toggleVip').setAttribute('aria-expanded',String(open));if(open&&isVip())showVip()};
-document.getElementById('activateVip').onclick=()=>{
- localStorage.setItem('iranCalendarVipDemo','yes');showVip();
- alert('VIP آزمایشی فعال شد! امکانات روی همین دستگاه در دسترس است.');
-};
-document.getElementById('themeSelect').onchange=e=>{
- localStorage.setItem('iranCalendarTheme',e.target.value);applyTheme(e.target.value);
-};
-function jalaliToGregorian(jy,jm,jd){
- jy-=979;let jdn=365*jy+Math.floor(jy/33)*8+Math.floor((jy%33+3)/4);
- for(let i=1;i<jm;i++)jdn+=(i<=6?31:30);
- jdn+=jd-1+79;
- let gy=1600+400*Math.floor(jdn/146097);jdn%=146097;
- let leap=true;
- if(jdn>=36525){jdn--;gy+=100*Math.floor(jdn/36524);jdn%=36524;if(jdn>=365)jdn++;else leap=false}
- gy+=4*Math.floor(jdn/1461);jdn%=1461;
- if(jdn>=366){leap=false;jdn--;gy+=Math.floor(jdn/365)}
- const sal=[31,leap?29:28,31,30,31,30,31,31,30,31,30,31];let gm=0;
- while(gm<11&&jdn>=sal[gm])jdn-=sal[gm++];
- return new Date(gy,gm,jdn+1);
-}
-function parsePersianDate(value){
- const normalized=value.trim().replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
- const parts=normalized.split(/[\/.-]/).map(Number);
- if(parts.length!==3||parts.some(n=>!Number.isFinite(n)))return null;
- const [y,m,d]=parts;if(y<1200||y>1600||m<1||m>12||d<1||d>(m<=6?31:m<=11?30:30))return null;
- return jalaliToGregorian(y,m,d);
-}
-function daysUntil(dateText){
- const target=parsePersianDate(dateText);if(!target)return null;
- const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
- return Math.ceil((target-today)/86400000);
-}
-function updateBirthdayCountdown(dateText,name){
- if(!dateText)return;
- const b=parsePersianDate(dateText);if(!b){document.getElementById('birthdayCountdown').textContent='تاریخ را به شکل سال/ماه/روز شمسی وارد کن.';return}const now=new Date();
- let next=new Date(now.getFullYear(),b.getMonth(),b.getDate());
- if(next<new Date(now.getFullYear(),now.getMonth(),now.getDate()))next.setFullYear(next.getFullYear()+1);
- const days=Math.ceil((next-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);
- document.getElementById('birthdayCountdown').textContent=(name?name+'، ':'')+(days===0?'تولدت مبارک! 🎂':'تا تولدت '+fa(days)+' روز مانده 🎂');
-}
-document.getElementById('saveBirthday').onclick=()=>{
- const year=Number(document.getElementById('birthdayYear').value);
- const month=Number(document.getElementById('birthdayMonth').value);
- const day=Number(document.getElementById('birthdayDay').value);
- const name=document.getElementById('birthdayName').value.trim();
- if(!Number.isInteger(year)||!Number.isInteger(month)||!Number.isInteger(day)||year<1200||year>1600||month<1||month>12||day<1||day>(month<=6?31:month<=11?30:30)){
-  alert('سال، ماه و روز تولد را درست وارد کن.');return;
- }
- const date=year+'/'+String(month).padStart(2,'0')+'/'+String(day).padStart(2,'0');
- if(!parsePersianDate(date)){alert('تاریخ شمسی معتبر نیست.');return}
- localStorage.setItem('iranCalendarBirthday',JSON.stringify({date,name}));
- updateBirthdayCountdown(date,name);
- render();
- alert('تاریخ تولد ذخیره شد.');
-};
-function renderEvents(){
- const list=JSON.parse(localStorage.getItem('iranCalendarEvents')||'[]'),box=document.getElementById('eventCountdowns');box.innerHTML='';
- if(!list.length){box.innerHTML='<p class="vip-small">هنوز جشنی اضافه نشده است.</p>';return}
- list.forEach((ev,i)=>{
-  const days=daysUntil(ev.date),item=document.createElement('div');item.className='countdown';
-  const title=document.createElement('strong');title.textContent=ev.name+' — '+(days<0?'تاریخ گذشته':days===0?'امروز است 🎉':' '+fa(days)+' روز مانده');
-  const del=document.createElement('button');del.textContent='حذف';del.style.marginRight='10px';del.onclick=()=>{const a=JSON.parse(localStorage.getItem('iranCalendarEvents')||'[]');a.splice(i,1);localStorage.setItem('iranCalendarEvents',JSON.stringify(a));renderEvents()};
-  item.append(title,del);box.appendChild(item);
- });
-}
-document.getElementById('addEvent').onclick=()=>{
- const name=document.getElementById('eventName').value.trim(),date=document.getElementById('eventDate').value;
- if(!name||!parsePersianDate(date)){alert('نام جشن و تاریخ شمسی مثل ۱۴۰۶/۰۱/۰۱ را وارد کن.');return}
- const list=JSON.parse(localStorage.getItem('iranCalendarEvents')||'[]');list.push({name,date});
- localStorage.setItem('iranCalendarEvents',JSON.stringify(list));document.getElementById('eventName').value='';document.getElementById('eventDate').value='';renderEvents();
-};
-if(isVip())showVip();
-
-document.getElementById('editAnnouncement').onclick=()=>{
- const current=document.getElementById('announcementText').textContent;
- const next=prompt('پیام جدید بالای تقویم را وارد کنید:',current);
- if(next!==null && next.trim()) document.getElementById('announcementText').textContent=next.trim();
-};
-buildYear();updateToday();render();
-if(todayParts.year===1405){const x=allDays.find(x=>x.m===todayParts.month-1&&x.d===todayParts.day);if(x)showDetails(x)}
+const input=document.getElementById('search'),cards=[...document.querySelectorAll('.card')],empty=document.getElementById('empty');
+input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();let shown=0;cards.forEach(card=>{const match=card.dataset.name.toLowerCase().includes(q);card.style.display=match?'':'none';if(match)shown++});empty.style.display=shown?'none':'block'});
+document.querySelectorAll('.btn').forEach(btn=>btn.addEventListener('click',e=>{e.preventDefault();alert('صفحه معرفی و لینک دانلود این بازی در حال آماده‌سازی است.')}));
 </script>
 </body></html>
